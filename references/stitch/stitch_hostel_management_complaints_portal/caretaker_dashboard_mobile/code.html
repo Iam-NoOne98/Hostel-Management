@@ -1,0 +1,284 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Caretaker Dashboard — HostelPortal (Mobile)</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'sidebar': '#222222',
+        'on-sidebar': '#FFFFFF',
+        'on-sidebar-muted': '#A0A3A8',
+        'canvas-bg': '#F7F8FA',
+        'surface': '#FFFFFF',
+        'surface-container': '#F1F3F5',
+        'on-surface': '#1B1C1C',
+        'on-surface-muted': '#5F5E5E',
+        'outline': '#747878',
+        'outline-variant': '#E5E7EB',
+        'primary': '#222222',
+        'on-primary': '#FFFFFF',
+        'lime-accent': '#D9F36A',
+        'on-lime-accent': '#181E00',
+        'lavender-accent': '#C9B1F0',
+        'on-lavender-accent': '#240F44',
+        'sky-accent': '#A9DCEF',
+        'on-sky-accent': '#001F28',
+        'resolved': '#006E2D',
+        'resolved-bg': '#C5FFC8',
+        'resolved-dot': '#16A34A',
+        'pending': '#A73A00',
+        'pending-bg': '#FFEDE7',
+        'pending-dot': '#EA580C',
+        'urgent': '#BF0715',
+        'urgent-bg': '#FFEDEA',
+        'urgent-dot': '#DC2626',
+        'in-progress': '#0053DB',
+        'in-progress-bg': '#EEF0FF',
+        'in-progress-dot': '#2563EB',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Alata"', 'sans-serif'],
+        'headline': ['"Alata"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['26px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Alata:wght@400;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-canvas-bg text-on-surface font-body min-h-[884px]" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+  <div class="min-h-[884px] max-w-[430px] mx-auto p-3 flex flex-col gap-4" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Slide-over Dark Charcoal Drawer -->
+    <div id="drawer-backdrop" hidden class="fixed inset-0 bg-primary/40 z-30"></div>
+    <aside id="sidebar" hidden class="fixed inset-y-3 left-3 w-64 z-40 bg-sidebar text-on-sidebar rounded-xl p-5 flex flex-col justify-between min-h-[884px]" data-stitch-vh="min-h-[884px]===min-h-screen">
+      <div class="flex flex-col gap-6">
+        <div class="flex items-center justify-between px-1">
+          <div class="flex items-center gap-2.5">
+            <div class="w-8 h-8 rounded-md bg-lime-accent text-on-lime-accent flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-[18px]">domain</span>
+            </div>
+            <span class="font-headline text-headline-md text-on-sidebar tracking-tight">HOSTEL</span>
+          </div>
+          <button id="close-sidebar" type="button" class="text-on-sidebar-muted hover:text-on-sidebar p-1" aria-label="Close menu">
+            <span class="material-symbols-outlined">close</span>
+          </button>
+        </div>
+
+        <nav aria-label="Caretaker Navigation" class="flex flex-col gap-1">
+          <button type="button" onclick="closeDrawer()" class="flex items-center gap-3 px-3.5 py-2.5 rounded-md bg-surface text-on-surface font-label text-label-lg text-left">
+            <span class="material-symbols-outlined text-[20px]">grid_view</span><span>Dashboard</span>
+          </button>
+          <button type="button" onclick="closeDrawer()" class="flex items-center gap-3 px-3.5 py-2.5 rounded-md text-on-sidebar-muted hover:text-on-sidebar font-label text-label-lg text-left">
+            <span class="material-symbols-outlined text-[20px]">apartment</span><span>Hostel Complaints</span>
+          </button>
+          <a href="../complaint-details-mobile/ComplaintDetailsMobile.html" class="flex items-center gap-3 px-3.5 py-2.5 rounded-md text-on-sidebar-muted hover:text-on-sidebar font-label text-label-lg">
+            <span class="material-symbols-outlined text-[20px]">timeline</span><span>Track Complaints</span>
+          </a>
+          <button type="button" onclick="closeDrawer()" class="flex items-center gap-3 px-3.5 py-2.5 rounded-md text-on-sidebar-muted hover:text-on-sidebar font-label text-label-lg text-left">
+            <span class="material-symbols-outlined text-[20px]">engineering</span><span>Staff Overview</span>
+          </button>
+          <button type="button" onclick="closeDrawer()" class="flex items-center gap-3 px-3.5 py-2.5 rounded-md text-on-sidebar-muted hover:text-on-sidebar font-label text-label-lg text-left">
+            <span class="material-symbols-outlined text-[20px]">person</span><span>Profile</span>
+          </button>
+        </nav>
+      </div>
+
+      <div class="pt-3 border-t border-on-sidebar-muted/20">
+        <a href="../login-mobile/LoginMobile.html" class="flex items-center gap-3 px-3.5 py-2.5 rounded-md text-on-sidebar-muted hover:text-on-sidebar font-label text-label-lg">
+          <span class="material-symbols-outlined text-[20px]">logout</span><span>Logout</span>
+        </a>
+      </div>
+    </aside>
+
+    <!-- Mobile Top Bar -->
+    <header class="bg-surface border border-outline-variant rounded-xl px-4 py-3 flex items-center justify-between gap-2">
+      <div class="flex items-center gap-2.5">
+        <button id="open-sidebar" type="button" class="p-2 rounded-md bg-surface-container text-on-surface" aria-label="Open menu">
+          <span class="material-symbols-outlined text-[20px]">menu</span>
+        </button>
+        <div>
+          <p class="font-headline text-title-md text-on-surface leading-tight">Caretaker Portal</p>
+          <p class="font-label text-label-sm text-on-surface-muted">Tagore Hall • Vikram Pandey</p>
+        </div>
+      </div>
+      <div class="w-8 h-8 rounded-full bg-sidebar text-on-sidebar flex items-center justify-center font-label text-label-sm shrink-0">VP</div>
+    </header>
+
+    <main class="flex flex-col gap-4">
+      <div>
+        <h1 class="font-headline text-headline-md text-on-surface">Caretaker Operations</h1>
+        <p class="font-body text-body-md text-on-surface-muted">Coordinate with maintenance staff and log inspection remarks.</p>
+      </div>
+
+      <!-- 5 Caretaker KPIs -->
+      <section class="grid grid-cols-2 gap-3">
+        <div class="col-span-2 bg-sky-accent text-on-sky-accent rounded-lg p-3.5 flex items-center justify-between">
+          <p class="font-label text-label-sm opacity-80">Total Hostel Complaints</p>
+          <p class="font-headline text-headline-md tabular-nums">46</p>
+        </div>
+        <div class="bg-lime-accent text-on-lime-accent rounded-lg p-3.5 flex flex-col gap-1">
+          <p class="font-label text-label-sm opacity-80">New</p>
+          <p class="font-headline text-headline-md tabular-nums">3</p>
+        </div>
+        <div class="bg-lavender-accent text-on-lavender-accent rounded-lg p-3.5 flex flex-col gap-1">
+          <p class="font-label text-label-sm opacity-80">Pending</p>
+          <p class="font-headline text-headline-md tabular-nums">6</p>
+        </div>
+        <div class="bg-surface border border-outline-variant rounded-lg p-3.5 flex flex-col gap-1">
+          <p class="font-label text-label-sm text-on-surface-muted">In Progress</p>
+          <p class="font-headline text-headline-md text-in-progress tabular-nums">4</p>
+        </div>
+        <div class="bg-surface border border-outline-variant rounded-lg p-3.5 flex flex-col gap-1">
+          <p class="font-label text-label-sm text-on-surface-muted">Resolved</p>
+          <p class="font-headline text-headline-md text-resolved tabular-nums">33</p>
+        </div>
+      </section>
+
+      <!-- Urgent Complaints -->
+      <section class="bg-surface border border-outline-variant rounded-xl p-4 flex flex-col gap-3">
+        <h2 class="font-headline text-headline-md text-on-surface">Urgent Complaints</h2>
+        <div class="p-3.5 rounded-lg bg-urgent-bg/50 border border-outline-variant flex flex-col gap-2">
+          <div class="flex items-center justify-between gap-2">
+            <span class="font-mono text-mono-sm text-on-surface">CMP-2026-0418</span>
+            <span class="px-2.5 py-0.5 rounded-full bg-urgent-bg text-urgent font-label text-label-sm">Urgent</span>
+          </div>
+          <p class="font-title text-title-md text-on-surface">Ceiling fan regulator sparking — Room B-204</p>
+          <p class="font-body text-body-md text-on-surface-muted">Assigned to Rajesh Verma • 24 Dec 2026</p>
+          <button type="button" onclick="document.getElementById(&#39;remark-modal&#39;).hidden=false" class="w-full py-2 rounded-md bg-primary text-on-primary font-label text-label-sm mt-1">Add Remark</button>
+        </div>
+      </section>
+
+      <!-- Recent Hostel Complaints (Mobile Cards) -->
+      <section class="bg-surface border border-outline-variant rounded-xl p-4 flex flex-col gap-3">
+        <h2 class="font-headline text-headline-md text-on-surface">Recent Hostel Complaints</h2>
+        <div class="flex flex-col gap-3">
+          <div class="p-3.5 rounded-lg bg-canvas-bg border border-outline-variant flex flex-col gap-2">
+            <div class="flex items-center justify-between gap-2">
+              <a href="../complaint-details-mobile/ComplaintDetailsMobile.html" class="font-mono text-mono-sm underline tabular-nums">CMP-2026-0418</a>
+              <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-urgent-bg text-urgent font-label text-label-sm"><span class="w-1.5 h-1.5 rounded-full bg-urgent-dot"></span>Urgent</span>
+            </div>
+            <p class="font-title text-title-md text-on-surface">Ceiling fan regulator sparking</p>
+            <p class="font-body text-body-md text-on-surface-muted">Room B-204 • Staff: Rajesh Verma</p>
+            <div class="flex justify-end pt-1">
+              <button type="button" onclick="document.getElementById(&#39;remark-modal&#39;).hidden=false" class="px-3 py-1.5 rounded-md border border-outline-variant bg-surface font-label text-label-sm">Add Comment</button>
+            </div>
+          </div>
+
+          <div class="p-3.5 rounded-lg bg-canvas-bg border border-outline-variant flex flex-col gap-2">
+            <div class="flex items-center justify-between gap-2">
+              <a href="../complaint-details-mobile/ComplaintDetailsMobile.html" class="font-mono text-mono-sm underline tabular-nums">CMP-2026-0412</a>
+              <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-resolved-bg text-resolved font-label text-label-sm"><span class="w-1.5 h-1.5 rounded-full bg-resolved-dot"></span>Resolved</span>
+            </div>
+            <p class="font-title text-title-md text-on-surface">Door latch alignment</p>
+            <p class="font-body text-body-md text-on-surface-muted">Room B-108 • Staff: Manoj Patel</p>
+            <div class="flex justify-end pt-1">
+              <a href="../complaint-details-mobile/ComplaintDetailsMobile.html" class="px-3 py-1.5 rounded-md border border-outline-variant bg-surface font-label text-label-sm">View Log</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Maintenance Staff Overview -->
+      <section class="bg-surface border border-outline-variant rounded-xl p-4 flex flex-col gap-3">
+        <h2 class="font-headline text-headline-md text-on-surface">Maintenance Staff Overview</h2>
+        <div class="flex flex-col gap-2.5">
+          <div class="p-3 rounded-lg bg-canvas-bg flex items-center justify-between">
+            <div><p class="font-label text-label-lg">Rajesh Verma</p><p class="font-body text-body-md text-on-surface-muted">Electrician • Floor 2</p></div>
+            <span class="px-2.5 py-1 rounded-full bg-in-progress-bg text-in-progress font-label text-label-sm">On Duty</span>
+          </div>
+          <div class="p-3 rounded-lg bg-canvas-bg flex items-center justify-between">
+            <div><p class="font-label text-label-lg">Suresh Yadav</p><p class="font-body text-body-md text-on-surface-muted">Plumber • Block A</p></div>
+            <span class="px-2.5 py-1 rounded-full bg-resolved-bg text-resolved font-label text-label-sm">Available</span>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Add Remark Modal -->
+  <div id="remark-modal" hidden class="fixed inset-0 z-50 bg-on-surface/40 flex items-center justify-center p-4">
+    <div class="bg-surface border border-outline-variant rounded-xl p-5 max-w-sm w-full flex flex-col gap-4 shadow-lg">
+      <h3 class="font-headline text-headline-md text-on-surface">Add Caretaker Remark</h3>
+      <textarea rows="3" placeholder="e.g., Inspected room B-204; power isolated." class="px-3 py-2 rounded-md bg-surface border border-outline-variant text-body-md"></textarea>
+      <div class="flex justify-end gap-2">
+        <button type="button" onclick="document.getElementById(&#39;remark-modal&#39;).hidden=true" class="px-4 py-2 rounded-md border border-outline-variant font-label text-label-sm">Cancel</button>
+        <button type="button" onclick="document.getElementById(&#39;remark-modal&#39;).hidden=true" class="px-4 py-2 rounded-md bg-primary text-on-primary font-label text-label-sm">Save Remark</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function closeDrawer() {
+      document.getElementById('sidebar').hidden = true;
+      document.getElementById('drawer-backdrop').hidden = true;
+    }
+    document.getElementById('open-sidebar').addEventListener('click', function () {
+      document.getElementById('sidebar').hidden = false;
+      document.getElementById('drawer-backdrop').hidden = false;
+    });
+    document.getElementById('close-sidebar').addEventListener('click', closeDrawer);
+    document.getElementById('drawer-backdrop').addEventListener('click', closeDrawer);
+  </script>
+
+
+</body></html>

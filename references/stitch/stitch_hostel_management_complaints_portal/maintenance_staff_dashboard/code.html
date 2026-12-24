@@ -1,0 +1,308 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Maintenance Staff Dashboard — HostelPortal</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'sidebar': '#222222',
+        'on-sidebar': '#FFFFFF',
+        'on-sidebar-muted': '#A0A3A8',
+        'canvas-bg': '#F7F8FA',
+        'surface': '#FFFFFF',
+        'surface-container': '#F1F3F5',
+        'on-surface': '#1B1C1C',
+        'on-surface-muted': '#5F5E5E',
+        'outline': '#747878',
+        'outline-variant': '#E5E7EB',
+        'primary': '#222222',
+        'on-primary': '#FFFFFF',
+        'lime-accent': '#D9F36A',
+        'on-lime-accent': '#181E00',
+        'lavender-accent': '#C9B1F0',
+        'on-lavender-accent': '#240F44',
+        'sky-accent': '#A9DCEF',
+        'on-sky-accent': '#001F28',
+        'resolved': '#006E2D',
+        'resolved-bg': '#C5FFC8',
+        'resolved-dot': '#16A34A',
+        'pending': '#A73A00',
+        'pending-bg': '#FFEDE7',
+        'pending-dot': '#EA580C',
+        'urgent': '#BF0715',
+        'urgent-bg': '#FFEDEA',
+        'urgent-dot': '#DC2626',
+        'in-progress': '#0053DB',
+        'in-progress-bg': '#EEF0FF',
+        'in-progress-dot': '#2563EB',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Alata"', 'sans-serif'],
+        'headline': ['"Alata"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['26px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Alata:wght@400;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-canvas-bg text-on-surface font-body min-h-[1024px]" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <div class="min-h-[1024px] flex flex-col lg:flex-row p-3 sm:p-4 gap-4 max-w-[1440px] mx-auto" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Dark Charcoal Sidebar -->
+    <aside id="sidebar" class="hidden lg:flex lg:w-60 shrink-0 bg-sidebar text-on-sidebar rounded-xl p-5 flex-col justify-between min-h-[1024px]" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col gap-6">
+        <div class="flex items-center justify-between px-2">
+          <div class="flex items-center gap-2.5">
+            <div class="w-8 h-8 rounded-md bg-lime-accent text-on-lime-accent flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-[18px]">domain</span>
+            </div>
+            <span class="font-headline text-headline-md text-on-sidebar tracking-tight">HOSTEL</span>
+          </div>
+          <button id="close-sidebar" type="button" class="lg:hidden text-on-sidebar-muted hover:text-on-sidebar" aria-label="Close menu">
+            <span class="material-symbols-outlined">close</span>
+          </button>
+        </div>
+
+        <nav aria-label="Maintenance Navigation" class="flex flex-col gap-1">
+          <button type="button" onclick="filterTasks(&#39;All&#39;)" class="flex items-center gap-3 px-3.5 py-2.5 rounded-md bg-surface text-on-surface font-label text-label-lg text-left">
+            <span class="material-symbols-outlined text-[20px]">grid_view</span><span>Dashboard</span>
+          </button>
+          <button type="button" onclick="filterTasks(&#39;All&#39;)" class="flex items-center gap-3 px-3.5 py-2.5 rounded-md text-on-sidebar-muted hover:text-on-sidebar font-label text-label-lg text-left">
+            <span class="material-symbols-outlined text-[20px]">task</span><span>My Tasks</span>
+          </button>
+          <button type="button" onclick="filterTasks(&#39;In Progress&#39;)" class="flex items-center gap-3 px-3.5 py-2.5 rounded-md text-on-sidebar-muted hover:text-on-sidebar font-label text-label-lg text-left">
+            <span class="material-symbols-outlined text-[20px]">build</span><span>In Progress</span>
+          </button>
+          <button type="button" onclick="filterTasks(&#39;Resolved&#39;)" class="flex items-center gap-3 px-3.5 py-2.5 rounded-md text-on-sidebar-muted hover:text-on-sidebar font-label text-label-lg text-left">
+            <span class="material-symbols-outlined text-[20px]">task_alt</span><span>Completed Tasks</span>
+          </button>
+          <button type="button" class="flex items-center gap-3 px-3.5 py-2.5 rounded-md text-on-sidebar-muted hover:text-on-sidebar font-label text-label-lg text-left">
+            <span class="material-symbols-outlined text-[20px]">person</span><span>Profile</span>
+          </button>
+        </nav>
+      </div>
+
+      <div class="pt-3 border-t border-on-sidebar-muted/20">
+        <a href="../login/Login.html" class="flex items-center gap-3 px-3.5 py-2.5 rounded-md text-on-sidebar-muted hover:text-on-sidebar font-label text-label-lg">
+          <span class="material-symbols-outlined text-[20px]">logout</span><span>Logout</span>
+        </a>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <div class="flex-1 flex flex-col gap-5 min-w-0">
+
+      <header class="bg-surface border border-outline-variant rounded-xl px-5 py-3.5 flex items-center justify-between gap-4">
+        <div class="flex items-center gap-3 flex-1 max-w-md">
+          <button id="open-sidebar" type="button" class="lg:hidden p-2 rounded-md bg-surface-container text-on-surface" aria-label="Open menu">
+            <span class="material-symbols-outlined">menu</span>
+          </button>
+          <div class="relative flex-1">
+            <span class="material-symbols-outlined absolute left-3.5 top-1/2 -translate-y-1/2 text-on-surface-muted text-[20px]" aria-hidden="true">search</span>
+            <input type="search" placeholder="Search assigned tasks..." class="w-full pl-10 pr-4 py-2 rounded-full bg-canvas-bg border border-outline-variant text-body-md text-on-surface placeholder:text-on-surface-muted focus:border-primary focus:ring-1 focus:ring-primary">
+          </div>
+        </div>
+        <div class="flex items-center gap-3">
+          <span class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-lime-accent text-on-lime-accent font-label text-label-sm">
+            Senior Electrician
+          </span>
+          <div class="flex items-center gap-2.5 pl-1 pr-3 py-1 rounded-full bg-canvas-bg border border-outline-variant">
+            <div class="w-8 h-8 rounded-full bg-sidebar text-on-sidebar flex items-center justify-center font-label text-label-sm">RV</div>
+            <span class="hidden md:inline font-label text-label-sm text-on-surface">Rajesh Verma</span>
+          </div>
+        </div>
+      </header>
+
+      <main class="flex flex-col gap-5">
+        <div>
+          <h1 class="font-headline text-headline-lg text-on-surface">My Maintenance Tasks</h1>
+          <p class="font-body text-body-md text-on-surface-muted">Review assigned electrical complaints, update task progress, and log work remarks.</p>
+        </div>
+
+        <!-- 5 Maintenance KPIs -->
+        <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+          <div class="bg-sky-accent text-on-sky-accent rounded-lg p-5 flex flex-col gap-1">
+            <p class="font-label text-label-sm opacity-80">Assigned Complaints</p>
+            <p class="font-headline text-headline-lg tabular-nums">12</p>
+          </div>
+          <div class="bg-lime-accent text-on-lime-accent rounded-lg p-5 flex flex-col gap-1">
+            <p class="font-label text-label-sm opacity-80">New Tasks</p>
+            <p class="font-headline text-headline-lg tabular-nums">2</p>
+          </div>
+          <div class="bg-lavender-accent text-on-lavender-accent rounded-lg p-5 flex flex-col gap-1">
+            <p class="font-label text-label-sm opacity-80">In Progress Tasks</p>
+            <p class="font-headline text-headline-lg tabular-nums">3</p>
+          </div>
+          <div class="bg-surface border border-outline-variant rounded-lg p-5 flex flex-col gap-1">
+            <p class="font-label text-label-sm text-on-surface-muted">Resolved Tasks</p>
+            <p class="font-headline text-headline-lg text-resolved tabular-nums">7</p>
+          </div>
+          <div class="bg-surface border border-outline-variant rounded-lg p-5 flex flex-col gap-1">
+            <p class="font-label text-label-sm text-on-surface-muted">Urgent Tasks</p>
+            <p class="font-headline text-headline-lg text-urgent tabular-nums">1</p>
+          </div>
+        </section>
+
+        <!-- My Assigned Tasks Cards -->
+        <section class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+          <div class="lg:col-span-8 flex flex-col gap-4" id="task-list">
+            <article data-status="Urgent" class="bg-surface border border-outline-variant rounded-xl p-6 flex flex-col gap-4">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div class="flex items-center gap-2.5">
+                  <span class="font-mono text-mono-sm text-on-surface">CMP-2026-0418</span>
+                  <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-urgent-bg text-urgent font-label text-label-sm"><span class="w-1.5 h-1.5 rounded-full bg-urgent-dot"></span>Urgent</span>
+                </div>
+                <span class="font-body text-body-md text-on-surface-muted">Tagore Hall • Room B-204</span>
+              </div>
+              <div>
+                <h2 class="font-title text-title-md text-on-surface">Ceiling fan regulator sparking</h2>
+                <p class="font-body text-body-md text-on-surface-muted mt-1">Student reports sparks when switching fan to speed 3. Power isolated by Caretaker.</p>
+              </div>
+              <div class="flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-outline-variant">
+                <a href="../complaint-details/ComplaintDetails.html" class="font-label text-label-sm text-on-surface hover:underline">View Details &amp; Photo →</a>
+                <div class="flex items-center gap-2">
+                  <button type="button" onclick="openWorkModal(&#39;CMP-2026-0418&#39;, &#39;In Progress&#39;)" class="px-4 py-2 rounded-md bg-in-progress-bg text-in-progress font-label text-label-sm">Mark In Progress</button>
+                  <button type="button" onclick="openWorkModal(&#39;CMP-2026-0418&#39;, &#39;Resolved&#39;)" class="px-4 py-2 rounded-md bg-primary text-on-primary font-label text-label-sm">Mark Resolved</button>
+                </div>
+              </div>
+            </article>
+
+            <article data-status="In Progress" class="bg-surface border border-outline-variant rounded-xl p-6 flex flex-col gap-4">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div class="flex items-center gap-2.5">
+                  <span class="font-mono text-mono-sm text-on-surface">CMP-2026-0411</span>
+                  <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-in-progress-bg text-in-progress font-label text-label-sm"><span class="w-1.5 h-1.5 rounded-full bg-in-progress-dot"></span>In Progress</span>
+                </div>
+                <span class="font-body text-body-md text-on-surface-muted">Ramanujan Block • Corridor 3</span>
+              </div>
+              <div>
+                <h2 class="font-title text-title-md text-on-surface">Flickering LED tube light near stairs</h2>
+                <p class="font-body text-body-md text-on-surface-muted mt-1">Replacement ballast ordered from store room; scheduled for 2:00 PM.</p>
+              </div>
+              <div class="flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-outline-variant">
+                <a href="../complaint-details/ComplaintDetails.html" class="font-label text-label-sm text-on-surface hover:underline">View Details →</a>
+                <button type="button" onclick="openWorkModal(&#39;CMP-2026-0411&#39;, &#39;Resolved&#39;)" class="px-4 py-2 rounded-md bg-primary text-on-primary font-label text-label-sm">Mark Resolved</button>
+              </div>
+            </article>
+          </div>
+
+          <!-- Priority Overview & Recent Updates -->
+          <div class="lg:col-span-4 flex flex-col gap-5">
+            <div class="bg-surface border border-outline-variant rounded-xl p-6 flex flex-col gap-4">
+              <h2 class="font-headline text-headline-md text-on-surface">Priority-wise Overview</h2>
+              <div class="flex flex-col gap-3">
+                <div class="flex justify-between items-center p-3 rounded-lg bg-urgent-bg/50"><span class="font-label text-label-sm text-urgent">High / Urgent</span><span class="font-headline text-headline-md tabular-nums">1</span></div>
+                <div class="flex justify-between items-center p-3 rounded-lg bg-pending-bg/50"><span class="font-label text-label-sm text-pending">Medium</span><span class="font-headline text-headline-md tabular-nums">3</span></div>
+                <div class="flex justify-between items-center p-3 rounded-lg bg-canvas-bg"><span class="font-label text-label-sm text-on-surface-muted">Low</span><span class="font-headline text-headline-md tabular-nums">1</span></div>
+              </div>
+            </div>
+
+            <div class="bg-surface border border-outline-variant rounded-xl p-6 flex flex-col gap-3">
+              <h2 class="font-headline text-headline-md text-on-surface">Recent Updates</h2>
+              <div class="p-3 rounded-lg bg-canvas-bg">
+                <p class="font-label text-label-sm">CMP-2026-0409 Marked Resolved</p>
+                <p class="font-body text-body-md text-on-surface-muted">Replaced MCB switch in Block A.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Work Remarks & Status Update Modal -->
+  <div id="work-modal" hidden class="fixed inset-0 z-50 bg-on-surface/40 flex items-center justify-center p-4">
+    <div class="bg-surface border border-outline-variant rounded-xl p-6 max-w-md w-full flex flex-col gap-4 shadow-lg">
+      <h3 class="font-headline text-headline-md text-on-surface">Update Task — <span id="work-id" class="font-mono text-mono-sm"></span></h3>
+      <p class="font-body text-body-md text-on-surface-muted">New Status: <span id="work-status" class="font-label text-on-surface"></span></p>
+      <textarea rows="3" placeholder="Add work remarks (parts replaced, completion notes)..." class="px-3 py-2 rounded-md bg-surface border border-outline-variant text-body-md"></textarea>
+      <div class="flex justify-end gap-3">
+        <button type="button" onclick="document.getElementById(&#39;work-modal&#39;).hidden=true" class="px-4 py-2 rounded-md border border-outline-variant font-label text-label-sm">Cancel</button>
+        <button type="button" onclick="document.getElementById(&#39;work-modal&#39;).hidden=true" class="px-4 py-2 rounded-md bg-primary text-on-primary font-label text-label-sm">Save Update</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function openWorkModal(id, status) {
+      document.getElementById('work-id').textContent = id;
+      document.getElementById('work-status').textContent = status;
+      document.getElementById('work-modal').hidden = false;
+    }
+    function filterTasks(status) {
+      document.querySelectorAll('#task-list article').forEach(function (a) {
+        a.hidden = !(status === 'All' || a.getAttribute('data-status') === status);
+      });
+    }
+    document.getElementById('open-sidebar').addEventListener('click', function () {
+      document.getElementById('sidebar').classList.remove('hidden');
+      document.getElementById('sidebar').classList.add('fixed', 'inset-y-3', 'left-3', 'z-40');
+    });
+    document.getElementById('close-sidebar').addEventListener('click', function () {
+      document.getElementById('sidebar').classList.add('hidden');
+      document.getElementById('sidebar').classList.remove('fixed', 'inset-y-3', 'left-3', 'z-40');
+    });
+  </script>
+
+
+</body></html>

@@ -1,0 +1,264 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Complaint Details &amp; Tracking — HostelPortal</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'sidebar': '#222222',
+        'on-sidebar': '#FFFFFF',
+        'on-sidebar-muted': '#A0A3A8',
+        'canvas-bg': '#F7F8FA',
+        'surface': '#FFFFFF',
+        'surface-container': '#F1F3F5',
+        'on-surface': '#1B1C1C',
+        'on-surface-muted': '#5F5E5E',
+        'outline': '#747878',
+        'outline-variant': '#E5E7EB',
+        'primary': '#222222',
+        'on-primary': '#FFFFFF',
+        'lime-accent': '#D9F36A',
+        'on-lime-accent': '#181E00',
+        'lavender-accent': '#C9B1F0',
+        'on-lavender-accent': '#240F44',
+        'sky-accent': '#A9DCEF',
+        'on-sky-accent': '#001F28',
+        'resolved': '#006E2D',
+        'resolved-bg': '#C5FFC8',
+        'resolved-dot': '#16A34A',
+        'pending': '#A73A00',
+        'pending-bg': '#FFEDE7',
+        'pending-dot': '#EA580C',
+        'urgent': '#BF0715',
+        'urgent-bg': '#FFEDEA',
+        'urgent-dot': '#DC2626',
+        'in-progress': '#0053DB',
+        'in-progress-bg': '#EEF0FF',
+        'in-progress-dot': '#2563EB',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Alata"', 'sans-serif'],
+        'headline': ['"Alata"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['26px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Alata:wght@400;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-canvas-bg text-on-surface font-body min-h-[1024px]" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <div class="min-h-[1024px] flex flex-col lg:flex-row p-3 sm:p-4 gap-4 max-w-[1440px] mx-auto" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Dark Charcoal Sidebar -->
+    <aside class="hidden lg:flex lg:w-60 shrink-0 bg-sidebar text-on-sidebar rounded-xl p-5 flex-col justify-between min-h-[1024px]" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col gap-6">
+        <div class="flex items-center gap-2.5 px-2">
+          <div class="w-8 h-8 rounded-md bg-lime-accent text-on-lime-accent flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-[18px]">domain</span>
+          </div>
+          <span class="font-headline text-headline-md text-on-sidebar tracking-tight">HOSTEL</span>
+        </div>
+
+        <nav aria-label="Tracking Navigation" class="flex flex-col gap-1">
+          <a href="../admin-dashboard/AdminDashboard.html" class="flex items-center gap-3 px-3.5 py-2.5 rounded-md text-on-sidebar-muted hover:text-on-sidebar font-label text-label-lg">
+            <span class="material-symbols-outlined text-[20px]">admin_panel_settings</span><span>Admin View</span>
+          </a>
+          <a href="../student-dashboard/StudentDashboard.html" class="flex items-center gap-3 px-3.5 py-2.5 rounded-md text-on-sidebar-muted hover:text-on-sidebar font-label text-label-lg">
+            <span class="material-symbols-outlined text-[20px]">school</span><span>Student View</span>
+          </a>
+          <a href="../warden-dashboard/WardenDashboard.html" class="flex items-center gap-3 px-3.5 py-2.5 rounded-md text-on-sidebar-muted hover:text-on-sidebar font-label text-label-lg">
+            <span class="material-symbols-outlined text-[20px]">supervisor_account</span><span>Warden View</span>
+          </a>
+          <a href="../caretaker-dashboard/CaretakerDashboard.html" class="flex items-center gap-3 px-3.5 py-2.5 rounded-md text-on-sidebar-muted hover:text-on-sidebar font-label text-label-lg">
+            <span class="material-symbols-outlined text-[20px]">handyman</span><span>Caretaker View</span>
+          </a>
+          <a href="../maintenance-dashboard/MaintenanceDashboard.html" class="flex items-center gap-3 px-3.5 py-2.5 rounded-md text-on-sidebar-muted hover:text-on-sidebar font-label text-label-lg">
+            <span class="material-symbols-outlined text-[20px]">engineering</span><span>Staff View</span>
+          </a>
+          <div class="flex items-center gap-3 px-3.5 py-2.5 rounded-md bg-surface text-on-surface font-label text-label-lg mt-2">
+            <span class="material-symbols-outlined text-[20px]">timeline</span><span>Complaint Tracking</span>
+          </div>
+        </nav>
+      </div>
+
+      <div class="pt-3 border-t border-on-sidebar-muted/20">
+        <a href="../login/Login.html" class="flex items-center gap-3 px-3.5 py-2.5 rounded-md text-on-sidebar-muted hover:text-on-sidebar font-label text-label-lg">
+          <span class="material-symbols-outlined text-[20px]">logout</span><span>Logout</span>
+        </a>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <div class="flex-1 flex flex-col gap-5 min-w-0">
+
+      <!-- Contextual Top Bar -->
+      <header class="bg-surface border border-outline-variant rounded-xl px-5 py-3.5 flex flex-wrap items-center justify-between gap-4">
+        <div class="flex items-center gap-3">
+          <button type="button" onclick="history.back()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md border border-outline-variant font-label text-label-sm hover:bg-surface-container">
+            <span class="material-symbols-outlined text-[18px]">arrow_back</span>
+            Back
+          </button>
+          <div>
+            <span class="font-mono text-mono-sm text-on-surface-muted">CMP-2026-0418</span>
+            <h1 class="font-headline text-headline-md text-on-surface">Ceiling fan regulator sparking</h1>
+          </div>
+        </div>
+        <span class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-urgent-bg text-urgent font-label text-label-sm">
+          <span class="w-2 h-2 rounded-full bg-urgent-dot"></span>
+          Urgent • In Progress
+        </span>
+      </header>
+
+      <main class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+
+        <!-- Left Column: Complaint Details + Warden Remarks + Comments -->
+        <div class="lg:col-span-7 flex flex-col gap-5">
+          <section class="bg-surface border border-outline-variant rounded-xl p-6 flex flex-col gap-4">
+            <h2 class="font-headline text-headline-md text-on-surface">Complaint Details</h2>
+            <div class="grid grid-cols-2 sm:grid-cols-3 gap-4">
+              <div><p class="font-label text-label-sm text-on-surface-muted">Student</p><p class="font-title text-title-md">Aarav Sharma</p></div>
+              <div><p class="font-label text-label-sm text-on-surface-muted">Hostel &amp; Room</p><p class="font-title text-title-md">Tagore Hall • B-204</p></div>
+              <div><p class="font-label text-label-sm text-on-surface-muted">Category</p><p class="font-title text-title-md">Electrical</p></div>
+              <div><p class="font-label text-label-sm text-on-surface-muted">Priority</p><p class="font-label text-label-lg text-urgent">High / Urgent</p></div>
+              <div><p class="font-label text-label-sm text-on-surface-muted">Date Submitted</p><p class="font-body text-body-md tabular-nums">24 Dec 2026, 09:15 AM</p></div>
+              <div><p class="font-label text-label-sm text-on-surface-muted">Assigned Staff</p><p class="font-title text-title-md">Rajesh Verma</p></div>
+            </div>
+            <div class="pt-3 border-t border-outline-variant">
+              <p class="font-label text-label-sm text-on-surface-muted mb-1">Description</p>
+              <p class="font-body text-body-md text-on-surface text-pretty">The wall-mounted ceiling fan regulator produces visible sparks and a burning smell whenever turned to speed 3 or above. Requesting urgent replacement.</p>
+            </div>
+          </section>
+
+          <!-- Warden / Admin Remarks -->
+          <section class="bg-surface border border-outline-variant rounded-xl p-6 flex flex-col gap-3">
+            <h2 class="font-headline text-headline-md text-on-surface">Warden &amp; Staff Remarks</h2>
+            <div class="p-4 rounded-lg bg-lime-accent/30 border border-lime-accent">
+              <p class="font-label text-label-sm text-on-lime-accent">Dr. S. Menon (Warden) • 09:30 AM</p>
+              <p class="font-body text-body-md text-on-surface mt-1">Escalated to Urgent. Caretaker instructed to isolate room fan circuit until Rajesh Verma replaces the regulator.</p>
+            </div>
+          </section>
+
+          <!-- Comments & Updates -->
+          <section class="bg-surface border border-outline-variant rounded-xl p-6 flex flex-col gap-4">
+            <h2 class="font-headline text-headline-md text-on-surface">Comments &amp; Updates</h2>
+            <div id="comment-list" class="flex flex-col gap-3">
+              <div class="p-3.5 rounded-lg bg-canvas-bg">
+                <div class="flex justify-between font-label text-label-sm"><span class="text-on-surface">Vikram Pandey (Caretaker)</span><span class="text-on-surface-muted tabular-nums">09:42 AM</span></div>
+                <p class="font-body text-body-md text-on-surface-muted mt-1">Inspected Room B-204 and turned off the fan MCB. Technician is en route.</p>
+              </div>
+            </div>
+            <form id="comment-form" class="flex gap-2 pt-2">
+              <input id="comment-input" type="text" placeholder="Add a comment or status update..." class="flex-1 px-3.5 py-2 rounded-md bg-canvas-bg border border-outline-variant text-body-md">
+              <button type="submit" class="px-4 py-2 rounded-md bg-primary text-on-primary font-label text-label-sm">Post</button>
+            </form>
+          </section>
+        </div>
+
+        <!-- Right Column: Status Timeline -->
+        <div class="lg:col-span-5 flex flex-col gap-5">
+          <section class="bg-surface border border-outline-variant rounded-xl p-6 flex flex-col gap-5">
+            <h2 class="font-headline text-headline-md text-on-surface">Status Timeline</h2>
+            <ol class="flex flex-col gap-6 relative pl-6 border-l-2 border-outline-variant ml-2">
+              <li class="relative">
+                <span class="absolute -left-[31px] top-0.5 w-4 h-4 rounded-full bg-resolved-dot border-2 border-surface"></span>
+                <p class="font-label text-label-lg text-on-surface">Complaint Submitted</p>
+                <p class="font-body text-body-md text-on-surface-muted">Filed by Aarav Sharma • 24 Dec, 09:15 AM</p>
+              </li>
+              <li class="relative">
+                <span class="absolute -left-[31px] top-0.5 w-4 h-4 rounded-full bg-resolved-dot border-2 border-surface"></span>
+                <p class="font-label text-label-lg text-on-surface">Reviewed by Warden &amp; Assigned</p>
+                <p class="font-body text-body-md text-on-surface-muted">Assigned to Rajesh Verma • 24 Dec, 09:30 AM</p>
+              </li>
+              <li class="relative">
+                <span class="absolute -left-[31px] top-0.5 w-4 h-4 rounded-full bg-in-progress-dot border-2 border-surface"></span>
+                <p class="font-label text-label-lg text-in-progress">In Progress — Technician Dispatched</p>
+                <p class="font-body text-body-md text-on-surface-muted">Replacement regulator issued • 24 Dec, 10:05 AM</p>
+              </li>
+              <li class="relative">
+                <span class="absolute -left-[31px] top-0.5 w-4 h-4 rounded-full bg-outline-variant border-2 border-surface"></span>
+                <p class="font-label text-label-lg text-on-surface-muted">Resolved &amp; Verified</p>
+                <p class="font-body text-body-md text-on-surface-muted">Awaiting technician completion</p>
+              </li>
+            </ol>
+          </section>
+        </div>
+
+      </main>
+    </div>
+  </div>
+
+  <script>
+    document.getElementById('comment-form').addEventListener('submit', function (e) {
+      e.preventDefault();
+      var input = document.getElementById('comment-input');
+      if (!input.value.trim()) return;
+      var div = document.createElement('div');
+      div.className = 'p-3.5 rounded-lg bg-canvas-bg';
+      div.innerHTML = '<div class="flex justify-between font-label text-label-sm"><span class="text-on-surface">You</span><span class="text-on-surface-muted">Just now</span></div><p class="font-body text-body-md text-on-surface-muted mt-1"></p>';
+      div.querySelector('p').textContent = input.value;
+      document.getElementById('comment-list').appendChild(div);
+      input.value = '';
+    });
+  </script>
+
+
+</body></html>

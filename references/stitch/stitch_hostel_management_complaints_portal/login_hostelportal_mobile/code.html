@@ -1,0 +1,278 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login — HostelPortal (Mobile)</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'sidebar': '#222222',
+        'on-sidebar': '#FFFFFF',
+        'on-sidebar-muted': '#A0A3A8',
+        'canvas-bg': '#F7F8FA',
+        'surface': '#FFFFFF',
+        'surface-container': '#F1F3F5',
+        'on-surface': '#1B1C1C',
+        'on-surface-muted': '#5F5E5E',
+        'outline': '#747878',
+        'outline-variant': '#E5E7EB',
+        'primary': '#222222',
+        'on-primary': '#FFFFFF',
+        'lime-accent': '#D9F36A',
+        'on-lime-accent': '#181E00',
+        'lavender-accent': '#C9B1F0',
+        'on-lavender-accent': '#240F44',
+        'sky-accent': '#A9DCEF',
+        'on-sky-accent': '#001F28',
+        'resolved': '#006E2D',
+        'resolved-bg': '#C5FFC8',
+        'resolved-dot': '#16A34A',
+        'pending': '#A73A00',
+        'pending-bg': '#FFEDE7',
+        'pending-dot': '#EA580C',
+        'urgent': '#BF0715',
+        'urgent-bg': '#FFEDEA',
+        'urgent-dot': '#DC2626',
+        'in-progress': '#0053DB',
+        'in-progress-bg': '#EEF0FF',
+        'in-progress-dot': '#2563EB',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Alata"', 'sans-serif'],
+        'headline': ['"Alata"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['26px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Alata:wght@400;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-canvas-bg text-on-surface font-body min-h-[884px] flex flex-col justify-between p-3" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+  <main class="w-full max-w-[430px] mx-auto bg-surface border border-outline-variant rounded-xl shadow-sm overflow-hidden flex flex-col">
+
+    <!-- Compact Dark Charcoal Brand Header -->
+    <section class="bg-sidebar text-on-sidebar p-5 flex flex-col gap-3 relative overflow-hidden">
+      <div class="relative z-10 flex items-center justify-between">
+        <div class="flex items-center gap-2.5">
+          <div class="w-9 h-9 rounded-md bg-lime-accent text-on-lime-accent flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-[20px]">domain</span>
+          </div>
+          <div>
+            <p class="font-headline text-headline-md text-on-sidebar tracking-tight">HOSTELPORTAL</p>
+            <p class="font-label text-label-sm text-on-sidebar-muted">Campus Residence &amp; Maintenance</p>
+          </div>
+        </div>
+      </div>
+
+      <p class="relative z-10 font-body text-body-md text-on-sidebar-muted text-pretty">
+        Sign in with your institutional credentials to access your role workspace.
+      </p>
+
+      <svg class="w-32 h-32 text-on-sidebar-muted opacity-15 absolute -right-6 -bottom-8 pointer-events-none" viewBox="0 0 200 200" fill="none" aria-hidden="true">
+        <rect x="24" y="42" width="110" height="110" rx="22" transform="rotate(-14 24 42)" stroke="currentColor" stroke-width="2"></rect>
+        <rect x="58" y="64" width="110" height="110" rx="22" transform="rotate(12 58 64)" stroke="#D9F36A" stroke-width="2"></rect>
+      </svg>
+    </section>
+
+    <!-- Mobile Login Form -->
+    <section class="p-5 flex flex-col gap-5">
+      <div class="flex flex-col gap-1">
+        <h1 class="font-headline text-headline-md text-on-surface">Sign in to your account</h1>
+        <p class="font-body text-body-md text-on-surface-muted">Select a role to quick-fill or enter your credentials.</p>
+      </div>
+
+      <!-- 5-Role Quick-Fill Switcher -->
+      <div class="flex flex-col gap-2">
+        <span class="font-label text-label-sm text-on-surface-muted">Select Role (Prototype Quick-Fill)</span>
+        <div class="grid grid-cols-3 gap-2" role="radiogroup" aria-label="User Role">
+          <button type="button" data-role="admin" class="role-btn px-2.5 py-2 rounded-md border border-primary bg-primary text-on-primary font-label text-label-sm text-center transition-colors duration-state-change">Admin</button>
+          <button type="button" data-role="student" class="role-btn px-2.5 py-2 rounded-md border border-outline-variant bg-surface text-on-surface hover:bg-surface-container font-label text-label-sm text-center transition-colors duration-state-change">Student</button>
+          <button type="button" data-role="warden" class="role-btn px-2.5 py-2 rounded-md border border-outline-variant bg-surface text-on-surface hover:bg-surface-container font-label text-label-sm text-center transition-colors duration-state-change">Warden</button>
+          <button type="button" data-role="caretaker" class="role-btn px-2.5 py-2 rounded-md border border-outline-variant bg-surface text-on-surface hover:bg-surface-container font-label text-label-sm text-center transition-colors duration-state-change">Caretaker</button>
+          <button type="button" data-role="maintenance" class="role-btn col-span-2 px-2.5 py-2 rounded-md border border-outline-variant bg-surface text-on-surface hover:bg-surface-container font-label text-label-sm text-center transition-colors duration-state-change">Maintenance Staff</button>
+        </div>
+      </div>
+
+      <form id="login-form" class="flex flex-col gap-4" novalidate>
+        <label class="flex flex-col gap-1.5">
+          <span class="font-label text-label-lg text-on-surface">Email Address</span>
+          <div class="relative flex items-center">
+            <span class="material-symbols-outlined absolute left-3.5 text-on-surface-muted text-[20px]" aria-hidden="true">mail</span>
+            <input id="email-input" type="email" value="admin@campus.edu" placeholder="name@campus.edu" inputmode="email" required class="w-full pl-10 pr-4 py-2.5 rounded-md bg-surface border border-outline-variant text-on-surface font-body text-body-md placeholder:text-on-surface-muted focus:border-primary focus:ring-1 focus:ring-primary">
+          </div>
+          <span id="email-error" role="alert" hidden class="font-label text-label-sm text-urgent">Please enter a valid institutional email address.</span>
+        </label>
+
+        <label class="flex flex-col gap-1.5">
+          <span class="font-label text-label-lg text-on-surface">Password</span>
+          <div class="relative flex items-center">
+            <span class="material-symbols-outlined absolute left-3.5 text-on-surface-muted text-[20px]" aria-hidden="true">lock</span>
+            <input id="password-input" type="password" value="••••••••••••" autocomplete="current-password" required class="w-full pl-10 pr-11 py-2.5 rounded-md bg-surface border border-outline-variant text-on-surface font-body text-body-md placeholder:text-on-surface-muted focus:border-primary focus:ring-1 focus:ring-primary">
+            <button id="toggle-password" type="button" aria-label="Show password" class="absolute right-3 text-on-surface-muted hover:text-on-surface p-1 rounded">
+              <span id="password-eye" class="material-symbols-outlined text-[20px]">visibility</span>
+            </button>
+          </div>
+          <span id="password-error" role="alert" hidden class="font-label text-label-sm text-urgent">Password must be at least 6 characters.</span>
+        </label>
+
+        <div class="flex items-center justify-between gap-2">
+          <label class="inline-flex items-center gap-2 cursor-pointer">
+            <input type="checkbox" checked class="rounded border-outline-variant text-primary focus:ring-primary">
+            <span class="font-body text-body-md text-on-surface-muted">Remember me</span>
+          </label>
+          <button id="forgot-btn" type="button" class="font-label text-label-sm text-on-surface hover:underline">Forgot password?</button>
+        </div>
+
+        <button type="submit" class="w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-md bg-primary text-on-primary font-label text-label-lg transition-colors duration-state-change hover:opacity-90">
+          <span>Login to Dashboard</span>
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+        </button>
+      </form>
+
+      <div id="forgot-notice" hidden class="p-3.5 rounded-lg bg-sky-accent/40 border border-sky-accent text-on-sky-accent flex items-start justify-between gap-2">
+        <div class="flex items-start gap-2">
+          <span class="material-symbols-outlined text-[18px] shrink-0 mt-0.5">info</span>
+          <p class="font-body text-body-md">Reset instructions are managed by Campus IT (<span class="font-label">it-support@campus.edu</span>).</p>
+        </div>
+        <button id="close-forgot" type="button" aria-label="Dismiss notice" class="text-on-sky-accent">
+          <span class="material-symbols-outlined text-[18px]">close</span>
+        </button>
+      </div>
+
+      <p class="font-label text-label-sm text-on-surface-muted text-center pt-2 border-t border-outline-variant">
+        National Institute of Technology • Hostel Administration
+      </p>
+    </section>
+  </main>
+
+  <script>
+    (function () {
+      var roleRoutes = {
+        admin: { email: 'admin@campus.edu', url: '../admin-dashboard-mobile/AdminDashboardMobile.html' },
+        student: { email: 'aarav.sharma@campus.edu', url: '../student-dashboard-mobile/StudentDashboardMobile.html' },
+        warden: { email: 'warden.tagore@campus.edu', url: '../warden-dashboard-mobile/WardenDashboardMobile.html' },
+        caretaker: { email: 'caretaker.tagore@campus.edu', url: '../caretaker-dashboard-mobile/CaretakerDashboardMobile.html' },
+        maintenance: { email: 'rajesh.verma@campus.edu', url: '../maintenance-dashboard-mobile/MaintenanceDashboardMobile.html' }
+      };
+
+      var selectedRole = 'admin';
+      var roleButtons = document.querySelectorAll('.role-btn');
+      var emailInput = document.getElementById('email-input');
+      var passwordInput = document.getElementById('password-input');
+      var togglePassword = document.getElementById('toggle-password');
+      var passwordEye = document.getElementById('password-eye');
+      var form = document.getElementById('login-form');
+      var emailError = document.getElementById('email-error');
+      var passwordError = document.getElementById('password-error');
+      var forgotBtn = document.getElementById('forgot-btn');
+      var forgotNotice = document.getElementById('forgot-notice');
+      var closeForgot = document.getElementById('close-forgot');
+
+      roleButtons.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          selectedRole = btn.getAttribute('data-role');
+          emailInput.value = roleRoutes[selectedRole].email;
+          roleButtons.forEach(function (b) {
+            var active = b === btn;
+            b.classList.toggle('bg-primary', active);
+            b.classList.toggle('text-on-primary', active);
+            b.classList.toggle('border-primary', active);
+            b.classList.toggle('bg-surface', !active);
+            b.classList.toggle('text-on-surface', !active);
+            b.classList.toggle('border-outline-variant', !active);
+          });
+        });
+      });
+
+      togglePassword.addEventListener('click', function () {
+        var isHidden = passwordInput.type === 'password';
+        passwordInput.type = isHidden ? 'text' : 'password';
+        passwordEye.textContent = isHidden ? 'visibility_off' : 'visibility';
+        togglePassword.setAttribute('aria-label', isHidden ? 'Hide password' : 'Show password');
+      });
+
+      forgotBtn.addEventListener('click', function () { forgotNotice.hidden = false; });
+      closeForgot.addEventListener('click', function () { forgotNotice.hidden = true; });
+
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        var valid = true;
+        if (!emailInput.value || emailInput.value.indexOf('@') === -1) {
+          emailError.hidden = false;
+          valid = false;
+        } else {
+          emailError.hidden = true;
+        }
+        if (!passwordInput.value || passwordInput.value.length < 6) {
+          passwordError.hidden = false;
+          valid = false;
+        } else {
+          passwordError.hidden = true;
+        }
+        if (valid) {
+          window.location.href = roleRoutes[selectedRole].url;
+        }
+      });
+    })();
+  </script>
+
+
+</body></html>

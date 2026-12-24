@@ -1,0 +1,730 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Dashboard — HostelPortal</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'sidebar': '#222222',
+        'on-sidebar': '#FFFFFF',
+        'on-sidebar-muted': '#A0A3A8',
+        'canvas-bg': '#F7F8FA',
+        'surface': '#FFFFFF',
+        'surface-container': '#F1F3F5',
+        'on-surface': '#1B1C1C',
+        'on-surface-muted': '#5F5E5E',
+        'outline': '#747878',
+        'outline-variant': '#E5E7EB',
+        'primary': '#222222',
+        'on-primary': '#FFFFFF',
+        'lime-accent': '#D9F36A',
+        'on-lime-accent': '#181E00',
+        'lavender-accent': '#C9B1F0',
+        'on-lavender-accent': '#240F44',
+        'sky-accent': '#A9DCEF',
+        'on-sky-accent': '#001F28',
+        'resolved': '#006E2D',
+        'resolved-bg': '#C5FFC8',
+        'resolved-dot': '#16A34A',
+        'pending': '#A73A00',
+        'pending-bg': '#FFEDE7',
+        'pending-dot': '#EA580C',
+        'urgent': '#BF0715',
+        'urgent-bg': '#FFEDEA',
+        'urgent-dot': '#DC2626',
+        'in-progress': '#0053DB',
+        'in-progress-bg': '#EEF0FF',
+        'in-progress-dot': '#2563EB',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Alata"', 'sans-serif'],
+        'headline': ['"Alata"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['26px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Alata:wght@400;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-canvas-bg text-on-surface font-body min-h-[1024px]" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <div class="min-h-[1024px] flex flex-col lg:flex-row p-3 sm:p-4 gap-4 max-w-[1440px] mx-auto" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Dark Charcoal Sidebar (#222222) -->
+    <aside id="sidebar" class="hidden lg:flex lg:w-60 shrink-0 bg-sidebar text-on-sidebar rounded-xl p-5 flex-col justify-between min-h-[1024px] relative overflow-hidden" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col gap-6 relative z-10">
+        <!-- Brand -->
+        <div class="flex items-center justify-between px-2">
+          <div class="flex items-center gap-2.5">
+            <div class="w-8 h-8 rounded-md bg-lime-accent text-on-lime-accent flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-[18px]">domain</span>
+            </div>
+            <span class="font-headline text-headline-md text-on-sidebar tracking-tight">HOSTEL</span>
+          </div>
+          <button id="close-sidebar" type="button" class="lg:hidden text-on-sidebar-muted hover:text-on-sidebar" aria-label="Close menu">
+            <span class="material-symbols-outlined">close</span>
+          </button>
+        </div>
+
+        <!-- Admin Navigation -->
+        <nav aria-label="Admin Navigation" class="flex flex-col gap-1">
+          <button type="button" data-view="dashboard" class="nav-item flex items-center gap-3 px-3.5 py-2.5 rounded-md bg-surface text-on-surface font-label text-label-lg text-left transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]">grid_view</span>
+            <span>Dashboard</span>
+          </button>
+          <button type="button" data-view="hostels" class="nav-item flex items-center gap-3 px-3.5 py-2.5 rounded-md text-on-sidebar-muted hover:text-on-sidebar font-label text-label-lg text-left transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]">apartment</span>
+            <span>Hostels</span>
+          </button>
+          <button type="button" data-view="rooms" class="nav-item flex items-center gap-3 px-3.5 py-2.5 rounded-md text-on-sidebar-muted hover:text-on-sidebar font-label text-label-lg text-left transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]">meeting_room</span>
+            <span>Rooms</span>
+          </button>
+          <button type="button" data-view="students" class="nav-item flex items-center gap-3 px-3.5 py-2.5 rounded-md text-on-sidebar-muted hover:text-on-sidebar font-label text-label-lg text-left transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]">groups</span>
+            <span>Students</span>
+          </button>
+          <button type="button" data-view="staff" class="nav-item flex items-center gap-3 px-3.5 py-2.5 rounded-md text-on-sidebar-muted hover:text-on-sidebar font-label text-label-lg text-left transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]">engineering</span>
+            <span>Staff</span>
+          </button>
+          <button type="button" data-view="complaints" class="nav-item flex items-center gap-3 px-3.5 py-2.5 rounded-md text-on-sidebar-muted hover:text-on-sidebar font-label text-label-lg text-left transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]">assignment_late</span>
+            <span>Complaints</span>
+          </button>
+          <button type="button" data-view="categories" class="nav-item flex items-center gap-3 px-3.5 py-2.5 rounded-md text-on-sidebar-muted hover:text-on-sidebar font-label text-label-lg text-left transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]">category</span>
+            <span>Categories</span>
+          </button>
+          <button type="button" data-view="facilities" class="nav-item flex items-center gap-3 px-3.5 py-2.5 rounded-md text-on-sidebar-muted hover:text-on-sidebar font-label text-label-lg text-left transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]">build</span>
+            <span>Facilities</span>
+          </button>
+          <button type="button" data-view="reports" class="nav-item flex items-center gap-3 px-3.5 py-2.5 rounded-md text-on-sidebar-muted hover:text-on-sidebar font-label text-label-lg text-left transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]">bar_chart</span>
+            <span>Reports</span>
+          </button>
+          <button type="button" data-view="profile" class="nav-item flex items-center gap-3 px-3.5 py-2.5 rounded-md text-on-sidebar-muted hover:text-on-sidebar font-label text-label-lg text-left transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]">person</span>
+            <span>Profile</span>
+          </button>
+        </nav>
+      </div>
+
+      <!-- Geometric Sidebar Line Art -->
+      <svg class="w-40 h-40 text-on-sidebar-muted opacity-20 mx-auto my-2 pointer-events-none" viewBox="0 0 160 160" fill="none" aria-hidden="true">
+        <rect x="20" y="25" width="84" height="84" rx="18" transform="rotate(-14 20 25)" stroke="currentColor" stroke-width="1.5"></rect>
+        <rect x="46" y="46" width="84" height="84" rx="18" transform="rotate(14 46 46)" stroke="#D9F36A" stroke-width="1.5"></rect>
+      </svg>
+
+      <div class="relative z-10 pt-3 border-t border-on-sidebar-muted/20">
+        <a href="../login/Login.html" class="flex items-center gap-3 px-3.5 py-2.5 rounded-md text-on-sidebar-muted hover:text-on-sidebar font-label text-label-lg transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px]">logout</span>
+          <span>Logout</span>
+        </a>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <div class="flex-1 flex flex-col gap-5 min-w-0">
+
+      <!-- Top Header Bar -->
+      <header class="bg-surface border border-outline-variant rounded-xl px-5 py-3.5 flex items-center justify-between gap-4">
+        <div class="flex items-center gap-3 flex-1 max-w-md">
+          <button id="open-sidebar" type="button" class="lg:hidden p-2 rounded-md bg-surface-container text-on-surface" aria-label="Open menu">
+            <span class="material-symbols-outlined">menu</span>
+          </button>
+          <div class="relative flex-1">
+            <span class="material-symbols-outlined absolute left-3.5 top-1/2 -translate-y-1/2 text-on-surface-muted text-[20px]" aria-hidden="true">search</span>
+            <input id="global-search" type="search" placeholder="Search complaints, hostels, students..." class="w-full pl-10 pr-4 py-2 rounded-full bg-canvas-bg border border-outline-variant text-body-md text-on-surface placeholder:text-on-surface-muted focus:border-primary focus:ring-1 focus:ring-primary">
+          </div>
+        </div>
+
+        <div class="flex items-center gap-3">
+          <span class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-lavender-accent text-on-lavender-accent font-label text-label-sm">
+            <span class="material-symbols-outlined text-[16px]">shield_person</span>
+            Admin
+          </span>
+          <button id="notif-btn" type="button" aria-label="Notifications" class="relative w-10 h-10 rounded-full bg-canvas-bg border border-outline-variant flex items-center justify-center text-on-surface hover:bg-surface-container">
+            <span class="material-symbols-outlined text-[20px]">notifications</span>
+            <span class="absolute top-2 right-2.5 w-2 h-2 rounded-full bg-urgent-dot"></span>
+          </button>
+          <button type="button" data-view="profile" class="nav-profile-btn flex items-center gap-2.5 pl-1 pr-3 py-1 rounded-full bg-canvas-bg border border-outline-variant hover:bg-surface-container">
+            <div class="w-8 h-8 rounded-full bg-sidebar text-on-sidebar flex items-center justify-center font-label text-label-sm">RK</div>
+            <span class="hidden md:inline font-label text-label-sm text-on-surface">Dr. R. Kulkarni</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- VIEW: DASHBOARD -->
+      <main id="view-dashboard" class="flex flex-col gap-5">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h1 class="font-headline text-headline-lg text-on-surface">Admin Overview</h1>
+            <p class="font-body text-body-md text-on-surface-muted">Campus-wide hostel occupancy, staff capacity, and complaint analytics.</p>
+          </div>
+          <div class="flex items-center gap-2">
+            <button type="button" onclick="filterTable(&#39;Urgent&#39;)" class="px-4 py-2 rounded-md bg-urgent-bg text-urgent font-label text-label-sm hover:opacity-90">View Urgent (14)</button>
+            <button type="button" onclick="openConfirm(&#39;Export Monthly Report&#39;, &#39;Generate a CSV/PDF summary of all 184 hostel complaints for December 2026?&#39;)" class="px-4 py-2 rounded-md bg-primary text-on-primary font-label text-label-sm hover:opacity-90 inline-flex items-center gap-1.5">
+              <span class="material-symbols-outlined text-[16px]">download</span>
+              Export Report
+            </button>
+          </div>
+        </div>
+
+        <!-- Top 8 KPI Cards (4x2 Grid, Reference Pastel Accents + Clean White Cards) -->
+        <section aria-label="Key Metrics" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
+          <button type="button" onclick="switchView(&#39;students&#39;)" class="bg-sky-accent text-on-sky-accent rounded-lg p-5 flex items-center gap-4 text-left transition-transform duration-state-change hover:-translate-y-0.5">
+            <div class="w-12 h-12 rounded-md bg-surface flex items-center justify-center shrink-0 text-on-surface">
+              <span class="material-symbols-outlined">groups</span>
+            </div>
+            <div>
+              <p class="font-label text-label-sm opacity-80">Total Students</p>
+              <p class="font-headline text-headline-lg tabular-nums">1,840</p>
+            </div>
+          </button>
+
+          <button type="button" onclick="switchView(&#39;hostels&#39;)" class="bg-lime-accent text-on-lime-accent rounded-lg p-5 flex items-center gap-4 text-left transition-transform duration-state-change hover:-translate-y-0.5">
+            <div class="w-12 h-12 rounded-md bg-surface flex items-center justify-center shrink-0 text-on-surface">
+              <span class="material-symbols-outlined">apartment</span>
+            </div>
+            <div>
+              <p class="font-label text-label-sm opacity-80">Total Hostels</p>
+              <p class="font-headline text-headline-lg tabular-nums">6</p>
+            </div>
+          </button>
+
+          <button type="button" onclick="switchView(&#39;rooms&#39;)" class="bg-lavender-accent text-on-lavender-accent rounded-lg p-5 flex items-center gap-4 text-left transition-transform duration-state-change hover:-translate-y-0.5">
+            <div class="w-12 h-12 rounded-md bg-surface flex items-center justify-center shrink-0 text-on-surface">
+              <span class="material-symbols-outlined">meeting_room</span>
+            </div>
+            <div>
+              <p class="font-label text-label-sm opacity-80">Total Rooms</p>
+              <p class="font-headline text-headline-lg tabular-nums">720</p>
+            </div>
+          </button>
+
+          <button type="button" onclick="switchView(&#39;staff&#39;)" class="bg-surface border border-outline-variant rounded-lg p-5 flex items-center gap-4 text-left transition-transform duration-state-change hover:-translate-y-0.5">
+            <div class="w-12 h-12 rounded-md bg-surface-container flex items-center justify-center shrink-0 text-on-surface">
+              <span class="material-symbols-outlined">engineering</span>
+            </div>
+            <div>
+              <p class="font-label text-label-sm text-on-surface-muted">Total Staff</p>
+              <p class="font-headline text-headline-lg text-on-surface tabular-nums">48</p>
+            </div>
+          </button>
+
+          <button type="button" onclick="filterTable(&#39;All&#39;)" class="bg-surface border border-outline-variant rounded-lg p-5 flex items-center justify-between text-left hover:bg-surface-container/50">
+            <div>
+              <p class="font-label text-label-sm text-on-surface-muted">Total Complaints</p>
+              <p class="font-headline text-headline-lg text-on-surface tabular-nums">184</p>
+            </div>
+            <span class="px-2.5 py-1 rounded-full bg-surface-container text-on-surface-muted font-label text-label-sm">This Month</span>
+          </button>
+
+          <button type="button" onclick="filterTable(&#39;Pending&#39;)" class="bg-surface border border-outline-variant rounded-lg p-5 flex items-center justify-between text-left hover:bg-surface-container/50">
+            <div>
+              <p class="font-label text-label-sm text-on-surface-muted">Pending Complaints</p>
+              <p class="font-headline text-headline-lg text-pending tabular-nums">38</p>
+            </div>
+            <span class="w-3 h-3 rounded-full bg-pending-dot"></span>
+          </button>
+
+          <button type="button" onclick="filterTable(&#39;Resolved&#39;)" class="bg-surface border border-outline-variant rounded-lg p-5 flex items-center justify-between text-left hover:bg-surface-container/50">
+            <div>
+              <p class="font-label text-label-sm text-on-surface-muted">Resolved Complaints</p>
+              <p class="font-headline text-headline-lg text-resolved tabular-nums">112</p>
+            </div>
+            <span class="w-3 h-3 rounded-full bg-resolved-dot"></span>
+          </button>
+
+          <button type="button" onclick="filterTable(&#39;Urgent&#39;)" class="bg-surface border border-outline-variant rounded-lg p-5 flex items-center justify-between text-left hover:bg-surface-container/50">
+            <div>
+              <p class="font-label text-label-sm text-on-surface-muted">Urgent Complaints</p>
+              <p class="font-headline text-headline-lg text-urgent tabular-nums">14</p>
+            </div>
+            <span class="w-3 h-3 rounded-full bg-urgent-dot"></span>
+          </button>
+        </section>
+
+        <!-- Charts Row 1: Complaints by Category (Bar) + Complaints by Status (Donut) -->
+        <section class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+          <!-- Bar Chart: Complaints by Category -->
+          <div class="lg:col-span-8 bg-surface border border-outline-variant rounded-xl p-6 flex flex-col justify-between gap-5">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <h2 class="font-headline text-headline-md text-on-surface">Complaints by Category</h2>
+                <p class="font-body text-body-md text-on-surface-muted">Open vs Resolved across primary maintenance categories</p>
+              </div>
+              <div class="flex items-center gap-4 font-label text-label-sm text-on-surface-muted">
+                <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-lime-accent"></span>Resolved</span>
+                <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-lavender-accent"></span>Open</span>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-6 gap-4 items-end h-48 pt-4 border-b border-outline-variant pb-2">
+              <div class="flex flex-col items-center gap-2 h-full justify-end">
+                <div class="flex items-end gap-1.5 h-36">
+                  <div class="w-3.5 bg-lime-accent rounded-t-sm" style="height: 82%"></div>
+                  <div class="w-3.5 bg-lavender-accent rounded-t-sm" style="height: 44%"></div>
+                </div>
+                <span class="font-label text-label-sm text-on-surface-muted">Electrical</span>
+              </div>
+              <div class="flex flex-col items-center gap-2 h-full justify-end">
+                <div class="flex items-end gap-1.5 h-36">
+                  <div class="w-3.5 bg-lime-accent rounded-t-sm" style="height: 68%"></div>
+                  <div class="w-3.5 bg-lavender-accent rounded-t-sm" style="height: 52%"></div>
+                </div>
+                <span class="font-label text-label-sm text-on-surface-muted">Plumbing</span>
+              </div>
+              <div class="flex flex-col items-center gap-2 h-full justify-end">
+                <div class="flex items-end gap-1.5 h-36">
+                  <div class="w-3.5 bg-lime-accent rounded-t-sm" style="height: 58%"></div>
+                  <div class="w-3.5 bg-lavender-accent rounded-t-sm" style="height: 28%"></div>
+                </div>
+                <span class="font-label text-label-sm text-on-surface-muted">Wi-Fi</span>
+              </div>
+              <div class="flex flex-col items-center gap-2 h-full justify-end">
+                <div class="flex items-end gap-1.5 h-36">
+                  <div class="w-3.5 bg-lime-accent rounded-t-sm" style="height: 74%"></div>
+                  <div class="w-3.5 bg-lavender-accent rounded-t-sm" style="height: 36%"></div>
+                </div>
+                <span class="font-label text-label-sm text-on-surface-muted">Carpentry</span>
+              </div>
+              <div class="flex flex-col items-center gap-2 h-full justify-end">
+                <div class="flex items-end gap-1.5 h-36">
+                  <div class="w-3.5 bg-lime-accent rounded-t-sm" style="height: 45%"></div>
+                  <div class="w-3.5 bg-lavender-accent rounded-t-sm" style="height: 22%"></div>
+                </div>
+                <span class="font-label text-label-sm text-on-surface-muted">Cleaning</span>
+              </div>
+              <div class="flex flex-col items-center gap-2 h-full justify-end">
+                <div class="flex items-end gap-1.5 h-36">
+                  <div class="w-3.5 bg-lime-accent rounded-t-sm" style="height: 35%"></div>
+                  <div class="w-3.5 bg-lavender-accent rounded-t-sm" style="height: 18%"></div>
+                </div>
+                <span class="font-label text-label-sm text-on-surface-muted">Security</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Donut Chart: Complaints by Status -->
+          <div class="lg:col-span-4 bg-surface border border-outline-variant rounded-xl p-6 flex flex-col justify-between gap-4">
+            <div>
+              <h2 class="font-headline text-headline-md text-on-surface">Complaints by Status</h2>
+              <p class="font-body text-body-md text-on-surface-muted">184 total this month</p>
+            </div>
+            <div class="flex items-center justify-center py-2">
+              <svg viewBox="0 0 180 180" class="w-44 h-44" aria-label="Complaints by Status Donut Chart">
+                <circle cx="90" cy="90" r="64" fill="none" stroke="#F1F3F5" stroke-width="24"></circle>
+                <!-- Resolved 61% -->
+                <circle cx="90" cy="90" r="64" fill="none" stroke="#D9F36A" stroke-width="24" stroke-dasharray="245 402" stroke-dashoffset="0" transform="rotate(-90 90 90)"></circle>
+                <!-- Pending 21% -->
+                <circle cx="90" cy="90" r="64" fill="none" stroke="#C9B1F0" stroke-width="24" stroke-dasharray="84 402" stroke-dashoffset="-245" transform="rotate(-90 90 90)"></circle>
+                <!-- In Progress 11% -->
+                <circle cx="90" cy="90" r="64" fill="none" stroke="#A9DCEF" stroke-width="24" stroke-dasharray="44 402" stroke-dashoffset="-329" transform="rotate(-90 90 90)"></circle>
+                <!-- Urgent 7% -->
+                <circle cx="90" cy="90" r="64" fill="none" stroke="#222222" stroke-width="24" stroke-dasharray="29 402" stroke-dashoffset="-373" transform="rotate(-90 90 90)"></circle>
+                <text x="90" y="86" text-anchor="middle" class="fill-on-surface font-headline text-[22px] font-bold">61%</text>
+                <text x="90" y="106" text-anchor="middle" class="fill-on-surface-muted font-label text-[11px]">Resolved</text>
+              </svg>
+            </div>
+            <div class="grid grid-cols-2 gap-2 font-label text-label-sm">
+              <span class="inline-flex items-center gap-1.5 text-on-surface"><span class="w-2.5 h-2.5 rounded-full bg-lime-accent"></span>Resolved (61%)</span>
+              <span class="inline-flex items-center gap-1.5 text-on-surface"><span class="w-2.5 h-2.5 rounded-full bg-lavender-accent"></span>Pending (21%)</span>
+              <span class="inline-flex items-center gap-1.5 text-on-surface"><span class="w-2.5 h-2.5 rounded-full bg-sky-accent"></span>In Progress (11%)</span>
+              <span class="inline-flex items-center gap-1.5 text-on-surface"><span class="w-2.5 h-2.5 rounded-full bg-primary"></span>Urgent (7%)</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- Charts Row 2: Monthly Complaint Trends (Line) + Hostel-wise Comparison + Dark Summary -->
+        <section class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+          <!-- Monthly Complaint Trends (Line Chart) -->
+          <div class="lg:col-span-5 bg-surface border border-outline-variant rounded-xl p-6 flex flex-col justify-between gap-4">
+            <div class="flex items-center justify-between">
+              <div>
+                <h2 class="font-headline text-headline-md text-on-surface">Monthly Complaint Trends</h2>
+                <p class="font-body text-body-md text-on-surface-muted">Jul – Dec 2026 submission volume</p>
+              </div>
+              <span class="px-2.5 py-1 rounded-full bg-resolved-bg text-resolved font-label text-label-sm">-12% vs Nov</span>
+            </div>
+            <svg viewBox="0 0 360 140" class="w-full h-36" aria-label="Monthly Complaint Trends Line Chart">
+              <line x1="20" y1="25" x2="340" y2="25" stroke="#E5E7EB" stroke-dasharray="4 4"></line>
+              <line x1="20" y1="65" x2="340" y2="65" stroke="#E5E7EB" stroke-dasharray="4 4"></line>
+              <line x1="20" y1="105" x2="340" y2="105" stroke="#E5E7EB"></line>
+              <polyline fill="none" stroke="#222222" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" points="30,85 90,62 150,74 210,38 270,52 330,44"></polyline>
+              <polyline fill="none" stroke="#C9B1F0" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" points="30,95 90,78 150,82 210,55 270,60 330,48"></polyline>
+              <circle cx="30" cy="85" r="4" fill="#D9F36A" stroke="#222222" stroke-width="1.5"></circle>
+              <circle cx="90" cy="62" r="4" fill="#D9F36A" stroke="#222222" stroke-width="1.5"></circle>
+              <circle cx="150" cy="74" r="4" fill="#D9F36A" stroke="#222222" stroke-width="1.5"></circle>
+              <circle cx="210" cy="38" r="4" fill="#D9F36A" stroke="#222222" stroke-width="1.5"></circle>
+              <circle cx="270" cy="52" r="4" fill="#D9F36A" stroke="#222222" stroke-width="1.5"></circle>
+              <circle cx="330" cy="44" r="4" fill="#D9F36A" stroke="#222222" stroke-width="1.5"></circle>
+              <text x="30" y="128" text-anchor="middle" class="fill-on-surface-muted font-label text-[11px]">Jul</text>
+              <text x="90" y="128" text-anchor="middle" class="fill-on-surface-muted font-label text-[11px]">Aug</text>
+              <text x="150" y="128" text-anchor="middle" class="fill-on-surface-muted font-label text-[11px]">Sep</text>
+              <text x="210" y="128" text-anchor="middle" class="fill-on-surface-muted font-label text-[11px]">Oct</text>
+              <text x="270" y="128" text-anchor="middle" class="fill-on-surface-muted font-label text-[11px]">Nov</text>
+              <text x="330" y="128" text-anchor="middle" class="fill-on-surface-muted font-label text-[11px]">Dec</text>
+            </svg>
+          </div>
+
+          <!-- Hostel-wise Complaint Comparison -->
+          <div class="lg:col-span-4 bg-surface border border-outline-variant rounded-xl p-6 flex flex-col justify-between gap-4">
+            <div>
+              <h2 class="font-headline text-headline-md text-on-surface">Hostel-wise Comparison</h2>
+              <p class="font-body text-body-md text-on-surface-muted">Active complaints per hostel block</p>
+            </div>
+            <div class="flex flex-col gap-3">
+              <div class="flex flex-col gap-1">
+                <div class="flex justify-between font-label text-label-sm"><span>Tagore Hall</span><span class="tabular-nums text-on-surface-muted">46</span></div>
+                <div class="h-2.5 rounded-full bg-surface-container overflow-hidden"><div class="h-full bg-lime-accent rounded-full" style="width: 82%"></div></div>
+              </div>
+              <div class="flex flex-col gap-1">
+                <div class="flex justify-between font-label text-label-sm"><span>Ramanujan Block</span><span class="tabular-nums text-on-surface-muted">38</span></div>
+                <div class="h-2.5 rounded-full bg-surface-container overflow-hidden"><div class="h-full bg-lavender-accent rounded-full" style="width: 68%"></div></div>
+              </div>
+              <div class="flex flex-col gap-1">
+                <div class="flex justify-between font-label text-label-sm"><span>Sarojini Girls Hostel</span><span class="tabular-nums text-on-surface-muted">31</span></div>
+                <div class="h-2.5 rounded-full bg-surface-container overflow-hidden"><div class="h-full bg-sky-accent rounded-full" style="width: 55%"></div></div>
+              </div>
+              <div class="flex flex-col gap-1">
+                <div class="flex justify-between font-label text-label-sm"><span>Visvesvaraya Wing</span><span class="tabular-nums text-on-surface-muted">24</span></div>
+                <div class="h-2.5 rounded-full bg-surface-container overflow-hidden"><div class="h-full bg-primary rounded-full" style="width: 42%"></div></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Dark Charcoal Feature Card (Inspired by Reference "Revenue overview") -->
+          <div class="lg:col-span-3 bg-sidebar text-on-sidebar rounded-xl p-6 flex flex-col justify-between gap-4">
+            <div class="flex items-center justify-between">
+              <h2 class="font-headline text-headline-md text-on-sidebar">SLA Overview</h2>
+              <span class="material-symbols-outlined text-lime-accent">bolt</span>
+            </div>
+            <div class="flex flex-col items-center justify-center py-2">
+              <svg viewBox="0 0 160 95" class="w-40 h-24" aria-label="SLA Resolution Gauge">
+                <path d="M 20 80 A 60 60 0 0 1 140 80" fill="none" stroke="#474746" stroke-width="14" stroke-linecap="round"></path>
+                <path d="M 20 80 A 60 60 0 0 1 122 38" fill="none" stroke="#D9F36A" stroke-width="14" stroke-linecap="round"></path>
+                <text x="80" y="72" text-anchor="middle" class="fill-on-sidebar font-headline text-[22px] font-bold">84%</text>
+              </svg>
+              <p class="font-body text-body-md text-on-sidebar-muted text-center">Resolved within 24h SLA</p>
+            </div>
+            <div class="flex items-center justify-between text-label-sm font-label pt-2 border-t border-on-sidebar-muted/20">
+              <span class="inline-flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-lime-accent"></span>On Time: 84%</span>
+              <span class="inline-flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-lavender-accent"></span>Delayed: 16%</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- Recent Complaints Table -->
+        <section class="bg-surface border border-outline-variant rounded-xl p-6 flex flex-col gap-4">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <h2 class="font-headline text-headline-md text-on-surface">Recent Complaints</h2>
+              <p class="font-body text-body-md text-on-surface-muted">Click any complaint row to inspect its timeline, images, and remarks.</p>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+              <select id="status-filter" onchange="filterTable(this.value)" class="px-3 py-2 rounded-md bg-canvas-bg border border-outline-variant font-label text-label-sm text-on-surface">
+                <option value="All">All Statuses</option>
+                <option value="Pending">Pending</option>
+                <option value="In Progress">In Progress</option>
+                <option value="Urgent">Urgent</option>
+                <option value="Resolved">Resolved</option>
+              </select>
+              <select id="hostel-filter" onchange="filterByHostel(this.value)" class="px-3 py-2 rounded-md bg-canvas-bg border border-outline-variant font-label text-label-sm text-on-surface">
+                <option value="All">All Hostels</option>
+                <option value="Tagore Hall">Tagore Hall</option>
+                <option value="Ramanujan Block">Ramanujan Block</option>
+                <option value="Sarojini Girls Hostel">Sarojini Girls Hostel</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="border-b border-outline-variant text-on-surface-muted">
+                  <th scope="col" class="py-3 px-4 font-label text-label-sm">Complaint ID</th>
+                  <th scope="col" class="py-3 px-4 font-label text-label-sm">Student Name</th>
+                  <th scope="col" class="py-3 px-4 font-label text-label-sm">Hostel</th>
+                  <th scope="col" class="py-3 px-4 font-label text-label-sm">Category</th>
+                  <th scope="col" class="py-3 px-4 font-label text-label-sm">Priority</th>
+                  <th scope="col" class="py-3 px-4 font-label text-label-sm">Assigned Staff</th>
+                  <th scope="col" class="py-3 px-4 font-label text-label-sm">Status</th>
+                  <th scope="col" class="py-3 px-4 font-label text-label-sm">Date</th>
+                </tr>
+              </thead>
+              <tbody id="complaints-tbody" class="divide-y divide-outline-variant">
+                <tr data-status="Urgent" data-hostel="Tagore Hall" class="hover:bg-canvas-bg transition-colors duration-state-change">
+                  <td class="py-3.5 px-4 font-mono text-mono-sm text-on-surface tabular-nums"><a href="../complaint-details/ComplaintDetails.html" class="underline hover:opacity-75">CMP-2026-0418</a></td>
+                  <td class="py-3.5 px-4 font-body text-body-md text-on-surface">Aarav Sharma</td>
+                  <td class="py-3.5 px-4 font-body text-body-md text-on-surface-muted">Tagore Hall</td>
+                  <td class="py-3.5 px-4 font-body text-body-md text-on-surface">Electrical</td>
+                  <td class="py-3.5 px-4"><span class="px-2.5 py-0.5 rounded-full bg-urgent-bg text-urgent font-label text-label-sm">High</span></td>
+                  <td class="py-3.5 px-4 font-body text-body-md text-on-surface">Rajesh Verma</td>
+                  <td class="py-3.5 px-4"><span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-urgent-bg text-urgent font-label text-label-sm"><span class="w-1.5 h-1.5 rounded-full bg-urgent-dot"></span>Urgent</span></td>
+                  <td class="py-3.5 px-4 font-body text-body-md text-on-surface-muted tabular-nums">24 Dec 2026</td>
+                </tr>
+                <tr data-status="In Progress" data-hostel="Ramanujan Block" class="hover:bg-canvas-bg transition-colors duration-state-change">
+                  <td class="py-3.5 px-4 font-mono text-mono-sm text-on-surface tabular-nums"><a href="../complaint-details/ComplaintDetails.html" class="underline hover:opacity-75">CMP-2026-0417</a></td>
+                  <td class="py-3.5 px-4 font-body text-body-md text-on-surface">Priya Nair</td>
+                  <td class="py-3.5 px-4 font-body text-body-md text-on-surface-muted">Ramanujan Block</td>
+                  <td class="py-3.5 px-4 font-body text-body-md text-on-surface">Plumbing</td>
+                  <td class="py-3.5 px-4"><span class="px-2.5 py-0.5 rounded-full bg-pending-bg text-pending font-label text-label-sm">Medium</span></td>
+                  <td class="py-3.5 px-4 font-body text-body-md text-on-surface">Suresh Yadav</td>
+                  <td class="py-3.5 px-4"><span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-in-progress-bg text-in-progress font-label text-label-sm"><span class="w-1.5 h-1.5 rounded-full bg-in-progress-dot"></span>In Progress</span></td>
+                  <td class="py-3.5 px-4 font-body text-body-md text-on-surface-muted tabular-nums">24 Dec 2026</td>
+                </tr>
+                <tr data-status="Pending" data-hostel="Sarojini Girls Hostel" class="hover:bg-canvas-bg transition-colors duration-state-change">
+                  <td class="py-3.5 px-4 font-mono text-mono-sm text-on-surface tabular-nums"><a href="../complaint-details/ComplaintDetails.html" class="underline hover:opacity-75">CMP-2026-0416</a></td>
+                  <td class="py-3.5 px-4 font-body text-body-md text-on-surface">Ananya Iyer</td>
+                  <td class="py-3.5 px-4 font-body text-body-md text-on-surface-muted">Sarojini Girls Hostel</td>
+                  <td class="py-3.5 px-4 font-body text-body-md text-on-surface">Wi-Fi / Network</td>
+                  <td class="py-3.5 px-4"><span class="px-2.5 py-0.5 rounded-full bg-surface-container text-on-surface-muted font-label text-label-sm">Low</span></td>
+                  <td class="py-3.5 px-4 font-body text-body-md text-on-surface-muted">Unassigned</td>
+                  <td class="py-3.5 px-4"><span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-pending-bg text-pending font-label text-label-sm"><span class="w-1.5 h-1.5 rounded-full bg-pending-dot"></span>Pending</span></td>
+                  <td class="py-3.5 px-4 font-body text-body-md text-on-surface-muted tabular-nums">23 Dec 2026</td>
+                </tr>
+                <tr data-status="Resolved" data-hostel="Tagore Hall" class="hover:bg-canvas-bg transition-colors duration-state-change">
+                  <td class="py-3.5 px-4 font-mono text-mono-sm text-on-surface tabular-nums"><a href="../complaint-details/ComplaintDetails.html" class="underline hover:opacity-75">CMP-2026-0412</a></td>
+                  <td class="py-3.5 px-4 font-body text-body-md text-on-surface">Kabir Mehta</td>
+                  <td class="py-3.5 px-4 font-body text-body-md text-on-surface-muted">Tagore Hall</td>
+                  <td class="py-3.5 px-4 font-body text-body-md text-on-surface">Carpentry</td>
+                  <td class="py-3.5 px-4"><span class="px-2.5 py-0.5 rounded-full bg-surface-container text-on-surface-muted font-label text-label-sm">Medium</span></td>
+                  <td class="py-3.5 px-4 font-body text-body-md text-on-surface">Manoj Patel</td>
+                  <td class="py-3.5 px-4"><span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-resolved-bg text-resolved font-label text-label-sm"><span class="w-1.5 h-1.5 rounded-full bg-resolved-dot"></span>Resolved</span></td>
+                  <td class="py-3.5 px-4 font-body text-body-md text-on-surface-muted tabular-nums">22 Dec 2026</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <!-- Empty State (Shown when filter matches 0 rows) -->
+          <div id="empty-state" hidden class="py-10 text-center flex flex-col items-center gap-2">
+            <span class="material-symbols-outlined text-[36px] text-on-surface-muted">inbox</span>
+            <p class="font-title text-title-md text-on-surface">No matching complaints found</p>
+            <p class="font-body text-body-md text-on-surface-muted">Try clearing your status or hostel filter.</p>
+          </div>
+
+          <!-- Pagination -->
+          <div class="flex items-center justify-between pt-2 border-t border-outline-variant">
+            <span class="font-label text-label-sm text-on-surface-muted tabular-nums">Showing 1–4 of 184 complaints</span>
+            <div class="flex items-center gap-2">
+              <button type="button" class="px-3 py-1.5 rounded-md border border-outline-variant font-label text-label-sm text-on-surface-muted hover:bg-surface-container">Previous</button>
+              <button type="button" class="px-3 py-1.5 rounded-md bg-primary text-on-primary font-label text-label-sm">1</button>
+              <button type="button" class="px-3 py-1.5 rounded-md border border-outline-variant font-label text-label-sm text-on-surface hover:bg-surface-container">2</button>
+              <button type="button" class="px-3 py-1.5 rounded-md border border-outline-variant font-label text-label-sm text-on-surface hover:bg-surface-container">Next</button>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <!-- VIEW: MANAGEMENT SUB-VIEW (Hostels / Rooms / Students / Staff / Categories / Facilities / Reports / Profile) -->
+      <main id="view-secondary" hidden class="flex flex-col gap-5">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h1 id="sec-title" class="font-headline text-headline-lg text-on-surface">Hostel Management</h1>
+            <p id="sec-subtitle" class="font-body text-body-md text-on-surface-muted">Manage campus hostel blocks, capacity, and assigned wardens.</p>
+          </div>
+          <div class="flex items-center gap-2">
+            <button type="button" onclick="switchView(&#39;dashboard&#39;)" class="px-4 py-2 rounded-md border border-outline-variant bg-surface font-label text-label-sm text-on-surface hover:bg-surface-container">Back to Dashboard</button>
+            <button type="button" onclick="openConfirm(&#39;Add New Record&#39;, &#39;Create a new entry in this management directory?&#39;)" class="px-4 py-2 rounded-md bg-primary text-on-primary font-label text-label-sm hover:opacity-90">+ Add New</button>
+          </div>
+        </div>
+        <div id="sec-content" class="bg-surface border border-outline-variant rounded-xl p-6"></div>
+      </main>
+
+    </div>
+  </div>
+
+  <!-- Confirmation Dialog Modal -->
+  <div id="confirm-modal" hidden class="fixed inset-0 z-50 bg-on-surface/40 flex items-center justify-center p-4">
+    <div class="bg-surface border border-outline-variant rounded-xl p-6 max-w-md w-full flex flex-col gap-4 shadow-lg">
+      <h3 id="confirm-title" class="font-headline text-headline-md text-on-surface">Confirm Action</h3>
+      <p id="confirm-msg" class="font-body text-body-md text-on-surface-muted"></p>
+      <div class="flex items-center justify-end gap-3 pt-2">
+        <button type="button" onclick="closeConfirm()" class="px-4 py-2 rounded-md border border-outline-variant font-label text-label-sm text-on-surface hover:bg-surface-container">Cancel</button>
+        <button type="button" onclick="closeConfirm()" class="px-4 py-2 rounded-md bg-primary text-on-primary font-label text-label-sm hover:opacity-90">Confirm</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Notifications Drawer Modal -->
+  <div id="notif-modal" hidden class="fixed inset-0 z-50 bg-on-surface/40 flex justify-end">
+    <div class="bg-surface w-full max-w-sm min-h-[1024px] p-6 flex flex-col gap-4 border-l border-outline-variant" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex items-center justify-between border-b border-outline-variant pb-3">
+        <h3 class="font-headline text-headline-md text-on-surface">Notifications</h3>
+        <button type="button" id="close-notif" aria-label="Close notifications" class="p-1 rounded hover:bg-surface-container"><span class="material-symbols-outlined">close</span></button>
+      </div>
+      <div class="flex flex-col gap-3">
+        <div class="p-3.5 rounded-lg bg-urgent-bg border border-outline-variant">
+          <p class="font-label text-label-sm text-urgent">Urgent Complaint Escalated</p>
+          <p class="font-body text-body-md text-on-surface">CMP-2026-0418 in Tagore Hall requires immediate electrician dispatch.</p>
+          <p class="font-mono text-mono-sm text-on-surface-muted mt-1">10 mins ago</p>
+        </div>
+        <div class="p-3.5 rounded-lg bg-canvas-bg border border-outline-variant">
+          <p class="font-label text-label-sm text-on-surface">Monthly SLA Report Ready</p>
+          <p class="font-body text-body-md text-on-surface-muted">84% of December complaints were resolved within 24 hours.</p>
+          <p class="font-mono text-mono-sm text-on-surface-muted mt-1">2 hours ago</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    var currentStatus = 'All';
+    var currentHostel = 'All';
+
+    function applyFilters() {
+      var rows = document.querySelectorAll('#complaints-tbody tr');
+      var visible = 0;
+      rows.forEach(function (row) {
+        var sMatch = currentStatus === 'All' || row.getAttribute('data-status') === currentStatus;
+        var hMatch = currentHostel === 'All' || row.getAttribute('data-hostel') === currentHostel;
+        row.hidden = !(sMatch && hMatch);
+        if (!row.hidden) visible++;
+      });
+      document.getElementById('empty-state').hidden = visible > 0;
+    }
+
+    function filterTable(status) {
+      currentStatus = status;
+      document.getElementById('status-filter').value = status;
+      applyFilters();
+    }
+
+    function filterByHostel(hostel) {
+      currentHostel = hostel;
+      applyFilters();
+    }
+
+    var secondaryData = {
+      hostels: { title: 'Hostel Management', sub: '6 campus hostels • 720 total rooms • 94% occupied', rows: [['Tagore Hall', 'Dr. S. Menon', '180 Rooms', 'Active'], ['Ramanujan Block', 'Prof. V. Rao', '160 Rooms', 'Active'], ['Sarojini Girls Hostel', 'Dr. M. Das', '140 Rooms', 'Active']] },
+      rooms: { title: 'Room Management', sub: 'Room allocation, capacity, and maintenance status', rows: [['B-204 (Tagore Hall)', '2 / 2 Occupied', 'Aarav Sharma, Rohan K.', 'Good'], ['A-112 (Ramanujan)', '1 / 2 Occupied', 'Priya Nair', 'Maintenance'], ['C-305 (Sarojini)', '0 / 2 Vacant', '—', 'Ready']] },
+      students: { title: 'Student Directory', sub: '1,840 enrolled hostel residents', rows: [['Aarav Sharma', 'CS-2024-089', 'Tagore Hall • B-204', '2 Active'], ['Priya Nair', 'EC-2023-114', 'Ramanujan • A-112', '1 Active'], ['Kabir Mehta', 'ME-2025-042', 'Tagore Hall • B-108', '0 Active']] },
+      staff: { title: 'Staff Management', sub: 'Wardens, Caretakers, and Maintenance Technicians', rows: [['Rajesh Verma', 'Senior Electrician', 'Tagore Hall', '4 Active Tasks'], ['Suresh Yadav', 'Plumbing Lead', 'Ramanujan Block', '3 Active Tasks'], ['Manoj Patel', 'Carpenter', 'All Hostels', '1 Active Task']] },
+      complaints: { title: 'All Complaints', sub: 'Filterable master complaint log', rows: [['CMP-2026-0418', 'Ceiling fan sparking', 'Tagore Hall', 'Urgent'], ['CMP-2026-0417', 'Washbasin pipe leak', 'Ramanujan Block', 'In Progress']] },
+      categories: { title: 'Complaint Categories', sub: 'Configure SLA targets and routing rules per category', rows: [['Electrical', '12h SLA', 'Auto-assign Electrician', 'Active'], ['Plumbing', '18h SLA', 'Auto-assign Plumber', 'Active'], ['Wi-Fi / Network', '24h SLA', 'IT Helpdesk', 'Active']] },
+      facilities: { title: 'Facilities Management', sub: 'Shared hostel amenities and inspection schedules', rows: [['RO Water Coolers', 'Tagore & Ramanujan', 'Inspected 20 Dec', 'Operational'], ['Laundry Machines', 'Sarojini Hostel', '1 Unit Servicing', 'Partial']] },
+      reports: { title: 'Reports & Analytics', sub: 'Downloadable performance and resolution metrics', rows: [['December 2026 SLA Summary', '184 Complaints', '84% On-Time', 'Ready'], ['Hostel Occupancy Q4', '720 Rooms', '94% Occupied', 'Ready']] },
+      profile: { title: 'Admin Profile', sub: 'Dr. R. Kulkarni • Dean of Student Affairs', rows: [['Email', 'admin@campus.edu', 'Role', 'ADMIN'], ['Department', 'Hostel Administration', '2FA', 'Enabled']] }
+    };
+
+    function switchView(view) {
+      var navItems = document.querySelectorAll('.nav-item');
+      navItems.forEach(function (n) {
+        var active = n.getAttribute('data-view') === view;
+        n.classList.toggle('bg-surface', active);
+        n.classList.toggle('text-on-surface', active);
+        n.classList.toggle('text-on-sidebar-muted', !active);
+      });
+      if (view === 'dashboard') {
+        document.getElementById('view-dashboard').hidden = false;
+        document.getElementById('view-secondary').hidden = true;
+      } else {
+        document.getElementById('view-dashboard').hidden = true;
+        document.getElementById('view-secondary').hidden = false;
+        var d = secondaryData[view] || secondaryData.hostels;
+        document.getElementById('sec-title').textContent = d.title;
+        document.getElementById('sec-subtitle').textContent = d.sub;
+        var html = '<table class="w-full text-left border-collapse"><tbody class="divide-y divide-outline-variant">';
+        d.rows.forEach(function (r) {
+          html += '<tr class="hover:bg-canvas-bg"><td class="py-3.5 px-4 font-label text-label-lg">' + r[0] + '</td><td class="py-3.5 px-4 font-body text-body-md text-on-surface-muted">' + r[1] + '</td><td class="py-3.5 px-4 font-body text-body-md">' + r[2] + '</td><td class="py-3.5 px-4 font-label text-label-sm text-resolved">' + r[3] + '</td></tr>';
+        });
+        html += '</tbody></table>';
+        document.getElementById('sec-content').innerHTML = html;
+      }
+    }
+
+    document.querySelectorAll('.nav-item, .nav-profile-btn').forEach(function (el) {
+      el.addEventListener('click', function () {
+        switchView(el.getAttribute('data-view'));
+      });
+    });
+
+    function openConfirm(title, msg) {
+      document.getElementById('confirm-title').textContent = title;
+      document.getElementById('confirm-msg').textContent = msg;
+      document.getElementById('confirm-modal').hidden = false;
+    }
+    function closeConfirm() {
+      document.getElementById('confirm-modal').hidden = true;
+    }
+
+    document.getElementById('notif-btn').addEventListener('click', function () {
+      document.getElementById('notif-modal').hidden = false;
+    });
+    document.getElementById('close-notif').addEventListener('click', function () {
+      document.getElementById('notif-modal').hidden = true;
+    });
+    document.getElementById('open-sidebar').addEventListener('click', function () {
+      document.getElementById('sidebar').classList.remove('hidden');
+      document.getElementById('sidebar').classList.add('fixed', 'inset-y-3', 'left-3', 'z-40');
+    });
+    document.getElementById('close-sidebar').addEventListener('click', function () {
+      document.getElementById('sidebar').classList.add('hidden');
+      document.getElementById('sidebar').classList.remove('fixed', 'inset-y-3', 'left-3', 'z-40');
+    });
+  </script>
+
+
+</body></html>
