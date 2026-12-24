@@ -1,0 +1,937 @@
+/* ==========================================================================
+   Hostel Management System — Login Page Stylesheet
+   Visual style adapted from the charcoal / light-grey / pastel dashboard
+   reference (no external libraries, semantic & accessible).
+   ========================================================================== */
+
+:root {
+  /* Palette adapted from reference image */
+  --color-canvas: #eceeef;
+  --color-canvas-subtle: #e4e7e9;
+  --color-surface: #ffffff;
+  --color-surface-muted: #f2f3f5;
+  --color-charcoal: #1f1f21;
+  --color-charcoal-soft: #2a2a2e;
+  --color-charcoal-border: rgba(255, 255, 255, 0.1);
+
+  /* Pastel accents from reference cards & charts */
+  --color-pastel-blue: #bee3f8;
+  --color-pastel-lime: #e3f692;
+  --color-pastel-lavender: #cebcf8;
+
+  /* Text tokens (WCAG AA+) */
+  --color-text: #1f2024;
+  --color-text-secondary: #565b66;
+  --color-text-inverse: #ffffff;
+  --color-text-inverse-muted: #c2c6d0;
+  --color-ink-on-pastel: #1a202c;
+
+  /* Borders */
+  --color-border: #dde0e5;
+  --color-border-strong: #c4c9d2;
+
+  /* Feedback states */
+  --color-error-bg: #fdecef;
+  --color-error-border: #f3c1ca;
+  --color-error-text: #9b1c2c;
+
+  --color-status-bg: #eaf7ef;
+  --color-status-border: #b7e4c7;
+  --color-status-text: #14532d;
+
+  /* Focus ring tokens */
+  --color-focus-light: #3b2fb5;
+  --color-focus-dark: #e3f692;
+
+  /* Typography */
+  --font-sans: "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  /* Spacing scale (4px base grid) */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-10: 2.5rem;
+  --space-12: 3rem;
+
+  /* Radii */
+  --radius-shell: 26px;
+  --radius-card: 16px;
+  --radius-control: 12px;
+  --radius-pill: 9999px;
+
+  /* Elevation */
+  --shadow-shell: 0 24px 60px rgba(20, 22, 28, 0.08), 0 4px 16px rgba(20, 22, 28, 0.04);
+  --shadow-subtle: 0 1px 2px rgba(20, 22, 28, 0.04);
+
+  /* Transitions */
+  --transition-fast: 160ms ease;
+  --transition-med: 220ms ease;
+}
+
+/* Reset & Base */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+html {
+  font-size: 16px;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  min-height: 100svh;
+  font-family: var(--font-sans);
+  line-height: 1.5;
+  color: var(--color-text);
+  background:
+    radial-gradient(circle at 12% 14%, rgba(227, 246, 146, 0.22), transparent 36%),
+    radial-gradient(circle at 90% 88%, rgba(206, 188, 248, 0.22), transparent 40%),
+    radial-gradient(circle at 82% 12%, rgba(190, 227, 248, 0.24), transparent 34%),
+    var(--color-canvas);
+  -webkit-font-smoothing: antialiased;
+}
+
+button,
+input {
+  font: inherit;
+  color: inherit;
+}
+
+code {
+  font-family: var(--font-mono);
+  font-size: 0.85em;
+  padding: 0.1em 0.35em;
+  border-radius: 6px;
+  background: var(--color-surface-muted);
+  color: var(--color-text);
+}
+
+/* Accessible focus outlines */
+:focus-visible {
+  outline: 3px solid var(--color-focus-light);
+  outline-offset: 2px;
+}
+
+.brand-panel :focus-visible {
+  outline-color: var(--color-focus-dark);
+}
+
+/* Page layout */
+.auth-page {
+  min-height: 100svh;
+  display: grid;
+  place-items: center;
+  padding: clamp(1rem, 3vw, 2.25rem);
+}
+
+.auth-shell {
+  width: min(1080px, 100%);
+  display: grid;
+  grid-template-columns: minmax(320px, 0.92fr) minmax(360px, 1.08fr);
+  background: var(--color-surface);
+  border-radius: var(--radius-shell);
+  box-shadow: var(--shadow-shell);
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.7);
+}
+
+/* ==========================================================================
+   Left Charcoal Branding Panel
+   ========================================================================== */
+.brand-panel {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+  padding: clamp(1.75rem, 3.2vw, 2.75rem);
+  padding-right: 0;
+  background: var(--color-charcoal);
+  color: var(--color-text-inverse);
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.brand-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+}
+
+.brand-mark-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.brand-diamond {
+  width: 22px;
+  height: 22px;
+  border-radius: 6px;
+  background: var(--color-pastel-lime);
+  transform: rotate(45deg);
+  flex-shrink: 0;
+  box-shadow: 0 0 0 4px rgba(227, 246, 146, 0.14);
+}
+
+.brand-wordmark {
+  font-size: 1.25rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+
+/* Active white cutout tab echoing the reference sidebar */
+.brand-pill {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: 0.55rem 1.25rem 0.55rem 1.1rem;
+  background: var(--color-surface);
+  color: var(--color-text);
+  font-size: 0.875rem;
+  font-weight: 600;
+  border-radius: var(--radius-pill) 0 0 var(--radius-pill);
+  white-space: nowrap;
+}
+
+.brand-pill::before,
+.brand-pill::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  width: 18px;
+  height: 18px;
+  pointer-events: none;
+}
+
+.brand-pill::before {
+  top: -18px;
+  border-bottom-right-radius: 18px;
+  box-shadow: 7px 7px 0 7px var(--color-surface);
+}
+
+.brand-pill::after {
+  bottom: -18px;
+  border-top-right-radius: 18px;
+  box-shadow: 7px -7px 0 7px var(--color-surface);
+}
+
+.brand-copy,
+.brand-highlights,
+.brand-footer {
+  padding-right: clamp(1.75rem, 3.2vw, 2.75rem);
+  position: relative;
+  z-index: 1;
+}
+
+.brand-eyebrow {
+  margin: 0 0 var(--space-2);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--color-pastel-lime);
+}
+
+.brand-title {
+  margin: 0 0 var(--space-3);
+  font-size: clamp(1.55rem, 2.4vw, 1.95rem);
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+
+.brand-description {
+  margin: 0;
+  font-size: 0.94rem;
+  color: var(--color-text-inverse-muted);
+  max-width: 38ch;
+}
+
+/* Pastel accent highlight tiles */
+.brand-highlights {
+  list-style: none;
+  margin: 0;
+  display: grid;
+  gap: var(--space-3);
+}
+
+.highlight-card {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+  padding: 0.85rem 1rem;
+  border-radius: var(--radius-card);
+  background: var(--color-charcoal-soft);
+  border: 1px solid var(--color-charcoal-border);
+}
+
+.highlight-icon {
+  width: 38px;
+  height: 38px;
+  border-radius: 11px;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  color: var(--color-ink-on-pastel);
+}
+
+.highlight-card--blue .highlight-icon {
+  background: var(--color-pastel-blue);
+}
+
+.highlight-card--lime .highlight-icon {
+  background: var(--color-pastel-lime);
+}
+
+.highlight-card--lavender .highlight-icon {
+  background: var(--color-pastel-lavender);
+}
+
+.highlight-text {
+  display: grid;
+  gap: 2px;
+}
+
+.highlight-value {
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--color-text-inverse);
+  font-variant-numeric: tabular-nums;
+}
+
+.highlight-label {
+  font-size: 0.8rem;
+  line-height: 1.38;
+  color: var(--color-text-inverse-muted);
+}
+
+.brand-artwork {
+  position: absolute;
+  left: 0;
+  bottom: 2.25rem;
+  width: 100%;
+  height: auto;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.brand-footer {
+  margin-top: auto;
+  padding-top: var(--space-4);
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: 0.8rem;
+  color: var(--color-text-inverse-muted);
+}
+
+.status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: var(--radius-pill);
+  background: var(--color-pastel-lime);
+  flex-shrink: 0;
+}
+
+/* ==========================================================================
+   Right White Sign-In Panel
+   ========================================================================== */
+.signin-panel {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(1.75rem, 4vw, 3.25rem);
+  background: var(--color-surface);
+}
+
+.signin-inner {
+  width: min(420px, 100%);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+}
+
+.signin-header {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.signin-tag {
+  margin: 0;
+  width: fit-content;
+  padding: 0.25rem 0.7rem;
+  border-radius: var(--radius-pill);
+  background: var(--color-pastel-blue);
+  color: var(--color-ink-on-pastel);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+}
+
+.signin-title {
+  margin: 0;
+  font-size: clamp(1.65rem, 2.5vw, 2rem);
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  line-height: 1.18;
+  color: var(--color-text);
+}
+
+.signin-subtitle {
+  margin: 0;
+  font-size: 0.94rem;
+  color: var(--color-text-secondary);
+}
+
+/* Role quick-fill pill selector */
+.role-quickfill {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.role-quickfill-label {
+  margin: 0;
+  font-size: 0.82rem;
+  font-weight: 500;
+  color: var(--color-text-secondary);
+}
+
+.role-pill-group {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-2);
+}
+
+.role-pill {
+  min-width: 0;
+  min-height: 38px;
+  padding: 0.48rem 0.65rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--color-border);
+  background: var(--color-surface);
+  color: var(--color-text);
+  font-size: 0.84rem;
+  font-weight: 500;
+  line-height: 1;
+  text-align: center;
+  white-space: nowrap;
+  cursor: pointer;
+  box-shadow: var(--shadow-subtle);
+  transition: background-color var(--transition-fast), border-color var(--transition-fast), color var(--transition-fast), transform var(--transition-fast);
+}
+
+.role-pill:hover {
+  background: var(--color-surface-muted);
+  border-color: var(--color-border-strong);
+}
+
+.role-pill:active {
+  transform: translateY(1px);
+}
+
+.role-pill.is-active,
+.role-pill[aria-pressed="true"] {
+  background: var(--color-charcoal);
+  border-color: var(--color-charcoal);
+  color: var(--color-text-inverse);
+  font-weight: 600;
+}
+
+.role-pill.is-active:hover,
+.role-pill[aria-pressed="true"]:hover {
+  background: #303036;
+  border-color: #303036;
+}
+
+/* Hidden alert & status banners */
+.alert {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+  padding: 0.85rem 1rem;
+  border-radius: var(--radius-control);
+  font-size: 0.88rem;
+  line-height: 1.45;
+  border: 1px solid transparent;
+}
+
+.alert-icon {
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+.alert-text {
+  flex: 1;
+}
+
+.alert--error {
+  background: var(--color-error-bg);
+  border-color: var(--color-error-border);
+  color: var(--color-error-text);
+}
+
+.alert--status {
+  background: var(--color-status-bg);
+  border-color: var(--color-status-border);
+  color: var(--color-status-text);
+}
+
+/* Form */
+.login-form {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.field-group {
+  display: grid;
+  gap: 0.45rem;
+}
+
+.field-label {
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--color-text);
+}
+
+.input-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.input-leading-icon {
+  position: absolute;
+  left: 0.9rem;
+  display: grid;
+  place-items: center;
+  color: var(--color-text-secondary);
+  pointer-events: none;
+}
+
+.field-input {
+  width: 100%;
+  min-height: 48px;
+  padding: 0.75rem 0.95rem 0.75rem 2.75rem;
+  border-radius: var(--radius-control);
+  border: 1px solid var(--color-border);
+  background: var(--color-surface-muted);
+  color: var(--color-text);
+  font-size: 0.95rem;
+  transition: background-color var(--transition-fast), border-color var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.input-wrap--has-toggle .field-input {
+  padding-right: 3.1rem;
+}
+
+.field-input::placeholder {
+  color: #6f7582;
+}
+
+.field-input:hover {
+  border-color: var(--color-border-strong);
+}
+
+.field-input:focus {
+  background: var(--color-surface);
+  border-color: var(--color-charcoal);
+  box-shadow: 0 0 0 4px rgba(190, 227, 248, 0.55);
+  outline: none;
+}
+
+.field-input:focus-visible {
+  outline: 2px solid var(--color-focus-light);
+  outline-offset: 2px;
+}
+
+.field-input[aria-invalid="true"] {
+  border-color: var(--color-error-text);
+  background: var(--color-error-bg);
+}
+
+.field-error {
+  margin: 0;
+  font-size: 0.82rem;
+  font-weight: 500;
+  color: var(--color-error-text);
+}
+
+/* Password visibility button */
+.password-toggle {
+  position: absolute;
+  right: 0.35rem;
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  border: none;
+  border-radius: 9px;
+  background: transparent;
+  color: var(--color-text-secondary);
+  cursor: pointer;
+  transition: background-color var(--transition-fast), color var(--transition-fast);
+}
+
+.password-toggle:hover {
+  background: rgba(31, 31, 33, 0.06);
+  color: var(--color-text);
+}
+
+.password-toggle .icon-eye-off {
+  display: none;
+}
+
+.password-toggle[aria-pressed="true"] .icon-eye {
+  display: none;
+}
+
+.password-toggle[aria-pressed="true"] .icon-eye-off {
+  display: block;
+}
+
+.form-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: -0.15rem;
+}
+
+.help-note {
+  margin: 0;
+  font-size: 0.82rem;
+  color: var(--color-text-secondary);
+}
+
+/* Submit button */
+.btn-primary {
+  width: 100%;
+  min-height: 48px;
+  padding: 0.8rem 1.25rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  border: none;
+  border-radius: var(--radius-control);
+  background: var(--color-charcoal);
+  color: var(--color-text-inverse);
+  font-size: 0.96rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  cursor: pointer;
+  box-shadow: var(--shadow-subtle);
+  transition: background-color var(--transition-fast), transform var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.btn-primary:hover:not(:disabled) {
+  background: #303036;
+  box-shadow: 0 8px 20px rgba(31, 31, 33, 0.16);
+}
+
+.btn-primary:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+.btn-primary:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+/* ==========================================================================
+   Expandable Demo Account Section (Native <details>)
+   ========================================================================== */
+.demo-panel {
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
+  background: #fafbfc;
+  overflow: hidden;
+  transition: border-color var(--transition-fast), background-color var(--transition-fast);
+}
+
+.demo-panel[open] {
+  border-color: var(--color-border-strong);
+  background: var(--color-surface);
+}
+
+.demo-summary {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding: 0.9rem 1rem;
+  cursor: pointer;
+  user-select: none;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--color-text);
+  transition: background-color var(--transition-fast);
+}
+
+.demo-summary::-webkit-details-marker {
+  display: none;
+}
+
+.demo-summary:hover {
+  background: var(--color-surface-muted);
+}
+
+.demo-summary-left {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.demo-badge {
+  padding: 0.15rem 0.48rem;
+  border-radius: 6px;
+  background: var(--color-pastel-lime);
+  color: var(--color-ink-on-pastel);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+}
+
+.demo-chevron {
+  color: var(--color-text-secondary);
+  transition: transform var(--transition-med);
+}
+
+.demo-panel[open] .demo-chevron {
+  transform: rotate(180deg);
+}
+
+.demo-body {
+  padding: 0 1rem 1rem;
+  border-top: 1px solid var(--color-border);
+}
+
+.demo-intro {
+  margin: 0.85rem 0 0.75rem;
+  font-size: 0.82rem;
+  line-height: 1.45;
+  color: var(--color-text-secondary);
+}
+
+.demo-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.45rem;
+}
+
+.demo-item {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding: 0.65rem 0.85rem;
+  border: 1px solid var(--color-border);
+  border-radius: 11px;
+  background: var(--color-surface);
+  text-align: left;
+  cursor: pointer;
+  transition: border-color var(--transition-fast), background-color var(--transition-fast), transform var(--transition-fast);
+}
+
+.demo-item:hover {
+  background: var(--color-surface-muted);
+  border-color: var(--color-border-strong);
+}
+
+.demo-item:active {
+  transform: translateY(1px);
+}
+
+.demo-item-info {
+  display: grid;
+  gap: 1px;
+  min-width: 0;
+}
+
+.demo-item-name {
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--color-text);
+}
+
+.demo-item-meta {
+  font-size: 0.78rem;
+  color: var(--color-text-secondary);
+}
+
+.role-chip {
+  flex-shrink: 0;
+  padding: 0.22rem 0.58rem;
+  border-radius: var(--radius-pill);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--color-ink-on-pastel);
+  font-variant-numeric: tabular-nums;
+}
+
+.role-chip--blue {
+  background: var(--color-pastel-blue);
+}
+
+.role-chip--lime {
+  background: var(--color-pastel-lime);
+}
+
+.role-chip--lavender {
+  background: var(--color-pastel-lavender);
+}
+
+.role-chip--neutral {
+  background: var(--color-surface-muted);
+  border: 1px solid var(--color-border);
+}
+
+/* Sign-in footer */
+.signin-footer {
+  padding-top: var(--space-2);
+  border-top: 1px solid var(--color-border);
+}
+
+.signin-footer p {
+  margin: 0;
+  font-size: 0.78rem;
+  line-height: 1.45;
+  color: var(--color-text-secondary);
+}
+
+/* ==========================================================================
+   Responsive Layout
+   ========================================================================== */
+@media (max-width: 860px) {
+  .auth-shell {
+    grid-template-columns: 1fr;
+    max-width: 560px;
+  }
+
+  .brand-panel {
+    padding: 1.6rem 1.6rem 1.4rem;
+    gap: var(--space-5);
+  }
+
+  .brand-copy,
+  .brand-highlights,
+  .brand-footer {
+    padding-right: 0;
+  }
+
+  .brand-pill {
+    border-radius: var(--radius-pill);
+    padding: 0.42rem 0.9rem;
+  }
+
+  .brand-pill::before,
+  .brand-pill::after {
+    display: none;
+  }
+
+  .brand-highlights {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .highlight-card {
+    flex-direction: column;
+    gap: var(--space-2);
+    padding: 0.75rem;
+  }
+
+  .highlight-label {
+    font-size: 0.74rem;
+  }
+
+  .brand-artwork {
+    bottom: -1rem;
+    opacity: 0.7;
+  }
+
+  .brand-footer {
+    padding-top: 0;
+  }
+
+  .signin-panel {
+    padding: 1.75rem 1.6rem 2rem;
+  }
+}
+
+@media (max-width: 560px) {
+  .auth-page {
+    padding: 0.75rem;
+  }
+
+  .auth-shell {
+    border-radius: 20px;
+  }
+
+  .brand-panel {
+    padding: 1.35rem 1.25rem;
+    gap: var(--space-4);
+  }
+
+  .brand-description {
+    font-size: 0.88rem;
+  }
+
+  .brand-highlights {
+    grid-template-columns: 1fr;
+    gap: var(--space-2);
+  }
+
+  .highlight-card {
+    flex-direction: row;
+    align-items: center;
+    padding: 0.65rem 0.8rem;
+  }
+
+  .highlight-icon {
+    width: 34px;
+    height: 34px;
+  }
+
+  .signin-panel {
+    padding: 1.5rem 1.25rem 1.75rem;
+  }
+
+  .demo-item {
+    align-items: flex-start;
+    flex-wrap: wrap;
+  }
+}
+
+@media (max-width: 420px) {
+  .role-pill-group {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
