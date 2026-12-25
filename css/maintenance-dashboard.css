@@ -1,0 +1,111 @@
+/* Maintenance Staff Dashboard specific styles */
+.task-list {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.task-card {
+  display: grid;
+  gap: var(--space-3);
+  padding: var(--space-5);
+  border-radius: var(--radius-xl);
+  background: var(--surface);
+  border: 1px solid var(--outline-variant);
+  box-shadow: var(--shadow-card);
+}
+
+.task-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  flex-wrap: wrap;
+}
+
+.task-card-id-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  flex-wrap: wrap;
+}
+
+.task-card-location {
+  font-size: 0.82rem;
+  font-weight: 500;
+  color: var(--on-surface-muted);
+}
+
+.task-card-title {
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  color: var(--on-surface);
+}
+
+.task-card-desc {
+  font-size: 0.88rem;
+  color: var(--on-surface-muted);
+  line-height: 1.5;
+}
+
+.task-card-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  flex-wrap: wrap;
+  padding-top: var(--space-3);
+  border-top: 1px solid var(--outline-variant);
+}
+
+.task-card-btns {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  flex-wrap: wrap;
+}
+
+.priority-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 14px;
+  border-radius: var(--radius-md);
+  font-weight: 600;
+  font-size: 0.88rem;
+}
+
+.priority-row strong {
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.priority-row--urgent {
+  background: var(--priority-urgent-bg);
+  color: var(--priority-urgent-fg);
+}
+
+.priority-row--medium {
+  background: var(--priority-high-bg);
+  color: var(--priority-high-fg);
+}
+
+.priority-row--low {
+  background: var(--surface-container);
+  color: var(--on-surface);
+}
+
+@media (max-width: 520px) {
+  .task-card {
+    padding: var(--space-4);
+    border-radius: var(--radius-lg);
+  }
+
+  .task-card-btns {
+    width: 100%;
+  }
+
+  .task-card-btns .btn {
+    flex: 1 1 auto;
+  }
+}

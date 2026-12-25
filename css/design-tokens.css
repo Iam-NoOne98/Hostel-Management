@@ -1,0 +1,167 @@
+/* ==========================================================================
+   HostelPortal — Design Tokens
+   Source of truth: hostelportal_design_system.md
+   Aligned with WCAG AA contrast and schema status/priority semantics.
+   ========================================================================== */
+
+:root {
+  /* Core Surfaces & Shell */
+  --sidebar: #222222;
+  --sidebar-elevated: #2d2d30;
+  --sidebar-border: rgba(255, 255, 255, 0.08);
+  --on-sidebar: #ffffff;
+  --on-sidebar-muted: #a8abb2;
+  --canvas-bg: #f7f8fa;
+  --surface: #ffffff;
+  --surface-container: #f1f3f5;
+  --surface-hover: #eaecef;
+
+  /* Ink & Borders */
+  --on-surface: #1b1c1c;
+  --on-surface-muted: #5f5e5e;
+  --on-surface-subtle: #6e7075;
+  --outline: #747878;
+  --outline-variant: #e5e7eb;
+  --outline-strong: #d1d5db;
+
+  /* Primary Action */
+  --primary: #222222;
+  --primary-hover: #333336;
+  --on-primary: #ffffff;
+
+  /* Signature Pastel Accents */
+  --lime-accent: #d9f36a;
+  --lime-accent-hover: #cde955;
+  --on-lime-accent: #181e00;
+
+  --lavender-accent: #c9b1f0;
+  --lavender-accent-soft: #efe8fc;
+  --on-lavender-accent: #240f44;
+
+  --sky-accent: #a9dcef;
+  --sky-accent-soft: #e6f5fb;
+  --on-sky-accent: #001f28;
+
+  /* Complaint Status Semantics (COMPLAINT_STATUS table) */
+  --status-new-fg: #1e4e79;
+  --status-new-bg: #e5f3fb;
+  --status-new-dot: #0284c7;
+
+  --status-assigned-fg: #5b21b6;
+  --status-assigned-bg: #f3ecff;
+  --status-assigned-dot: #7c3aed;
+
+  --status-in-progress-fg: #0053db;
+  --status-in-progress-bg: #eef0ff;
+  --status-in-progress-dot: #2563eb;
+
+  --status-resolved-fg: #006e2d;
+  --status-resolved-bg: #d9f9dc;
+  --status-resolved-dot: #16a34a;
+
+  --status-rejected-fg: #991b1b;
+  --status-rejected-bg: #fee2e2;
+  --status-rejected-dot: #dc2626;
+
+  --status-reopened-fg: #a73a00;
+  --status-reopened-bg: #ffede7;
+  --status-reopened-dot: #ea580c;
+
+  /* Priority Semantics (COMPLAINT.priority ENUM) */
+  --priority-urgent-fg: #bf0715;
+  --priority-urgent-bg: #ffedea;
+  --priority-urgent-border: #fecaca;
+
+  --priority-high-fg: #9a3412;
+  --priority-high-bg: #ffedd5;
+  --priority-high-border: #fed7aa;
+
+  --priority-medium-fg: #854d0e;
+  --priority-medium-bg: #fef9c3;
+  --priority-medium-border: #fde68a;
+
+  --priority-low-fg: #374151;
+  --priority-low-bg: #f3f4f6;
+  --priority-low-border: #e5e7eb;
+
+  /* Semantic Feedback */
+  --error-fg: #9b1c2c;
+  --error-bg: #fdecef;
+  --error-border: #f3c1ca;
+
+  --success-fg: #14532d;
+  --success-bg: #eaf7ef;
+  --success-border: #b7e4c7;
+
+  --warning-fg: #8a3a00;
+  --warning-bg: #fff3eb;
+  --warning-border: #fed7aa;
+
+  --info-fg: #0f4c75;
+  --info-bg: #eaf5fc;
+  --info-border: #bae6fd;
+
+  /* Focus Rings */
+  --focus-ring: #2563eb;
+  --focus-ring-dark: #d9f36a;
+
+  /* Typography */
+  --font-display: "Alata", "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-body: "Instrument Sans", "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: "Red Hat Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  /* Type Scale */
+  --text-display-lg: 2.25rem;
+  --text-display-sm: 1.75rem;
+  --text-headline-lg: 1.625rem;
+  --text-headline-md: 1.25rem;
+  --text-title-md: 1rem;
+  --text-body-lg: 0.9375rem;
+  --text-body-md: 0.875rem;
+  --text-label-lg: 0.875rem;
+  --text-label-sm: 0.75rem;
+  --text-mono-sm: 0.75rem;
+
+  /* Spacing Scale (4px/8px grid) */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+
+  /* Layout Dimensions */
+  --sidebar-width: 244px;
+  --topbar-height: 68px;
+  --page-margin: 24px;
+  --shell-padding: 14px;
+
+  /* Radii */
+  --radius-sm: 6px;
+  --radius-default: 10px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 24px;
+  --radius-full: 9999px;
+
+  /* Subtle Elevation */
+  --shadow-card: 0 2px 10px rgba(0, 0, 0, 0.03);
+  --shadow-elevated: 0 12px 32px rgba(27, 28, 28, 0.09);
+  --shadow-modal: 0 24px 64px rgba(17, 18, 20, 0.22);
+
+  /* Motion */
+  --ease-state: cubic-bezier(0.2, 0, 0, 1);
+  --ease-exit: cubic-bezier(0.3, 0, 1, 1);
+  --duration-fast: 120ms;
+  --duration-enter: 220ms;
+  --duration-exit: 150ms;
+
+  /* Z-index layers */
+  --z-sticky: 20;
+  --z-backdrop: 40;
+  --z-drawer: 50;
+  --z-modal: 60;
+  --z-toast: 80;
+}
