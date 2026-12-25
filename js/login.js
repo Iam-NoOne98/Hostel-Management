@@ -78,7 +78,7 @@
   try { savedEmail = window.localStorage.getItem(REMEMBER_KEY) || ''; } catch (e) {}
   if (savedEmail) {
     emailInput.value = savedEmail;
-    rememberBox.checked = true;
+    if (rememberBox) rememberBox.checked = true;
   } else {
     fillRole('ADMIN', false);
   }
@@ -110,7 +110,7 @@
   });
 
   // Forgot password info notice (schema has no reset-token table)
-  forgotBtn.addEventListener('click', function () {
+  if (forgotBtn) forgotBtn.addEventListener('click', function () {
     HP.utils.openModal({
       title: 'Password Reset Notice',
       bodyHtml:
@@ -125,10 +125,10 @@
   // Multi-role selector modal
   function openRoleModal(userProfile, eligibleRoles) {
     var ignored = userProfile.ignored_mess_roles || 0;
-    roleModalDesc.textContent = 'Welcome, ' + userProfile.display_name + '. Select which active hostel role you want to open.' +
+    var description = 'Welcome, ' + userProfile.display_name + '. Select which active hostel role you want to open.' +
       (ignored > 0 ? ' (' + ignored + ' out-of-scope MESS role assignment was excluded.)' : '');
 
-    roleModalOptions.innerHTML = eligibleRoles.map(function (r) {
+    var optionsHtml = eligibleRoles.map(function (r) {
       var scopeDesc = r.scope_type === 'GLOBAL'
         ? 'Global scope · All hostels'
         : (r.hostel_name || ('Hostel #' + r.scope_id)) + ' · Scoped access';
@@ -138,33 +138,54 @@
       '</button>';
     }).join('');
 
-    roleModalOptions.querySelectorAll('[data-select-ur]').forEach(function (btn) {
-      btn.addEventListener('click', function () {
-        var urId = parseInt(btn.getAttribute('data-select-ur'), 10);
-        var chosen = eligibleRoles.filter(function (r) { return r.user_role_id === urId; })[0];
-        if (!chosen) return;
-        HP.api.activateSession(userProfile, chosen);
-        window.location.href = 'pages/' + HP.api.dashboardForRole(chosen.role_name);
+    if (roleModalDesc && roleModalOptions && roleModalBackdrop) {
+      roleModalDesc.textContent = description;
+      roleModalOptions.innerHTML = optionsHtml;
+      roleModalOptions.querySelectorAll('[data-select-ur]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var urId = parseInt(btn.getAttribute('data-select-ur'), 10);
+          var chosen = eligibleRoles.filter(function (r) { return r.user_role_id === urId; })[0];
+          if (!chosen) return;
+          HP.api.activateSession(userProfile, chosen);
+          window.location.href = 'pages/' + HP.api.dashboardForRole(chosen.role_name);
+        });
       });
-    });
+      roleModalBackdrop.hidden = false;
+      var first = roleModalOptions.querySelector('button');
+      if (first) first.focus();
+      return;
+    }
 
-    roleModalBackdrop.hidden = false;
-    var first = roleModalOptions.querySelector('button');
-    if (first) first.focus();
+    HP.utils.openModal({
+      title: 'Choose Active Role',
+      bodyHtml: '<p class="form-hint" style="margin-bottom:12px;">' + HP.utils.esc(description) + '</p><div class="entity-list">' + optionsHtml + '</div>',
+      footerHtml: '<button type="button" class="btn btn--outline" data-modal-close>Cancel</button>',
+      onOpen: function (backdrop) {
+        backdrop.querySelectorAll('[data-select-ur]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            var urId = parseInt(btn.getAttribute('data-select-ur'), 10);
+            var chosen = eligibleRoles.filter(function (r) { return r.user_role_id === urId; })[0];
+            if (!chosen) return;
+            HP.api.activateSession(userProfile, chosen);
+            window.location.href = 'pages/' + HP.api.dashboardForRole(chosen.role_name);
+          });
+        });
+      }
+    });
   }
 
   function closeRoleModal() {
-    roleModalBackdrop.hidden = true;
+    if (roleModalBackdrop) roleModalBackdrop.hidden = true;
     submitBtn.disabled = false;
-    submitLabel.textContent = 'Login to Dashboard';
+    if (submitLabel) submitLabel.textContent = 'Sign in';
   }
 
-  roleModalClose.addEventListener('click', closeRoleModal);
-  roleModalBackdrop.addEventListener('click', function (e) {
+  if (roleModalClose) roleModalClose.addEventListener('click', closeRoleModal);
+  if (roleModalBackdrop) roleModalBackdrop.addEventListener('click', function (e) {
     if (e.target === roleModalBackdrop) closeRoleModal();
   });
   document.addEventListener('keydown', function (e) {
-    if (e.key === 'Escape' && !roleModalBackdrop.hidden) closeRoleModal();
+    if (roleModalBackdrop && e.key === 'Escape' && !roleModalBackdrop.hidden) closeRoleModal();
   });
 
   // Form submit
@@ -194,12 +215,12 @@
     }
 
     submitBtn.disabled = true;
-    submitLabel.textContent = 'Signing in...';
+    if (submitLabel) submitLabel.textContent = 'Signing in...';
 
     window.setTimeout(function () {
       HP.api.login(email, password).then(function (result) {
         try {
-          if (rememberBox.checked) window.localStorage.setItem(REMEMBER_KEY, email);
+          if (rememberBox && rememberBox.checked) window.localStorage.setItem(REMEMBER_KEY, email);
           else window.localStorage.removeItem(REMEMBER_KEY);
         } catch (err) {}
 
@@ -215,7 +236,7 @@
         }
       }).catch(function (err) {
         submitBtn.disabled = false;
-        submitLabel.textContent = 'Login to Dashboard';
+        if (submitLabel) submitLabel.textContent = 'Sign in';
         showError(err.message || 'Sign in failed.');
       });
     }, 240);
