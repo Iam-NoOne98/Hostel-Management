@@ -1,0 +1,32 @@
+/* Warden Dashboard specific styles */
+.shift-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding: 14px;
+  border-radius: var(--radius-lg);
+  background: var(--surface-container);
+  border: 1px solid var(--outline-variant);
+  flex-wrap: wrap;
+}
+
+.shift-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: var(--radius-full);
+  font-size: 0.74rem;
+  font-weight: 700;
+}
+
+.shift-badge--day {
+  background: var(--lime-accent);
+  color: var(--on-lime-accent);
+}
+
+.shift-badge--night {
+  background: var(--lavender-accent);
+  color: var(--on-lavender-accent);
+}
