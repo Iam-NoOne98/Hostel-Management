@@ -1,0 +1,163 @@
+/* ==========================================================================
+   HostelPortal — Light / Dark theme
+   Load this file AFTER every other stylesheet.
+   Light colours stay in design-tokens.css and login.css.
+   To change a dark colour, edit the values in section 2 or 3 below.
+   ========================================================================== */
+
+/* 1. Theme button: moon in light mode, sun in dark mode ------------------- */
+:root {
+  --selected-bg: var(--sky-accent-soft);
+  --chart-grid: #eceef2;
+  --chart-line: #222222;
+}
+
+.theme-icon-dark { display: none; }
+[data-theme="dark"] .theme-icon-light { display: none; }
+[data-theme="dark"] .theme-icon-dark { display: block; }
+
+.signin-header { position: relative; }
+
+.login-theme-btn {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 42px;
+  height: 42px;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--color-border);
+  border-radius: 9999px;
+  background: var(--color-surface);
+  color: var(--color-text);
+  cursor: pointer;
+}
+
+.login-theme-btn:hover { background: var(--color-surface-muted); }
+
+/* 2. Dark colours for the dashboards -------------------------------------- */
+:root[data-theme="dark"] {
+  color-scheme: dark;
+
+  --sidebar: #101214;
+  --sidebar-elevated: #24272a;
+  --sidebar-border: rgba(255, 255, 255, 0.1);
+  --on-sidebar: #f4f5f6;
+  --on-sidebar-muted: #b1b6bd;
+  --canvas-bg: #17191c;
+  --surface: #222529;
+  --surface-container: #2c3035;
+  --surface-hover: #343940;
+
+  --on-surface: #f1f3f5;
+  --on-surface-muted: #b1b6bd;
+  --on-surface-subtle: #a2a8af;
+  --outline: #969da5;
+  --outline-variant: #393e44;
+  --outline-strong: #5a626b;
+
+  --primary: #d9f36a;
+  --primary-hover: #cde955;
+  --on-primary: #181e00;
+  --selected-bg: #173448;
+  --focus-ring: #8ab4ff;
+
+  --status-new-fg: #9fd4f5;
+  --status-new-bg: #173448;
+  --status-new-dot: #38bdf8;
+  --status-assigned-fg: #d3bdfb;
+  --status-assigned-bg: #32234b;
+  --status-assigned-dot: #a78bfa;
+  --status-in-progress-fg: #b3c7ff;
+  --status-in-progress-bg: #202a4b;
+  --status-in-progress-dot: #7c9cff;
+  --status-resolved-fg: #9de2af;
+  --status-resolved-bg: #183b27;
+  --status-resolved-dot: #4ade80;
+  --status-rejected-fg: #ffb4b4;
+  --status-rejected-bg: #482426;
+  --status-rejected-dot: #f87171;
+  --status-reopened-fg: #ffc09f;
+  --status-reopened-bg: #482d1e;
+  --status-reopened-dot: #fb923c;
+
+  --priority-urgent-fg: #ffb4b0;
+  --priority-urgent-bg: #482426;
+  --priority-urgent-border: #77343a;
+  --priority-high-fg: #ffc78a;
+  --priority-high-bg: #482f1d;
+  --priority-high-border: #76502c;
+  --priority-medium-fg: #f5dd7a;
+  --priority-medium-bg: #443d19;
+  --priority-medium-border: #6d6126;
+  --priority-low-fg: #d1d5db;
+  --priority-low-bg: #30353a;
+  --priority-low-border: #4a5159;
+
+  --error-fg: #ffb4b8;
+  --error-bg: #482426;
+  --error-border: #77343a;
+  --success-fg: #9de2af;
+  --success-bg: #183b27;
+  --success-border: #2e6543;
+  --warning-fg: #ffc78a;
+  --warning-bg: #482f1d;
+  --warning-border: #76502c;
+  --info-fg: #a9dcef;
+  --info-bg: #173448;
+  --info-border: #2b536e;
+
+  --shadow-card: 0 2px 10px rgba(0, 0, 0, 0.18);
+  --shadow-elevated: 0 12px 32px rgba(0, 0, 0, 0.3);
+
+  --chart-grid: #393e44;
+  --chart-line: #f1f3f5;
+
+  /* 3. Dark colours for the login page (login.css uses its own names) ----- */
+  --color-canvas: #17191c;
+  --color-surface: #222529;
+  --color-surface-muted: #2c3035;
+  --color-charcoal: #101214;
+  --color-charcoal-soft: #24272a;
+  --color-text: #f1f3f5;
+  --color-text-secondary: #b1b6bd;
+  --color-border: #393e44;
+  --color-border-strong: #5a626b;
+  --color-error-bg: #482426;
+  --color-error-border: #77343a;
+  --color-error-text: #ffb4b8;
+  --color-status-bg: #183b27;
+  --color-status-border: #2e6543;
+  --color-status-text: #9de2af;
+  --color-focus-light: #8ab4ff;
+}
+
+/* 4. Places where the other CSS files use a fixed light colour ------------ */
+[data-theme="dark"] .data-table tbody tr:hover,
+[data-theme="dark"] .category-tile:hover { background: var(--surface-container); }
+
+[data-theme="dark"] .notice-item--pinned,
+[data-theme="dark"] .remark-highlight { background: #2b3016; border-color: #6f7d35; }
+[data-theme="dark"] .remark-highlight-meta { color: var(--lime-accent); }
+
+/* Pastel KPI cards stay pastel, so their icon box stays light too. */
+[data-theme="dark"] .kpi-card:not(.kpi-card--surface) .kpi-icon { color: #1b1c1c; }
+[data-theme="dark"] .btn--danger-soft:hover:not(:disabled) { background: #5a2c2f; }
+
+[data-theme="dark"] body:has(.auth-page) { background: var(--color-canvas); }
+[data-theme="dark"] .auth-shell { border-color: var(--color-border); }
+[data-theme="dark"] .demo-panel { background: var(--color-surface); }
+[data-theme="dark"] .field-input::placeholder { color: #a2a8af; }
+[data-theme="dark"] .password-toggle:hover { background: rgba(255, 255, 255, 0.1); }
+
+[data-theme="dark"] .role-pill.is-active,
+[data-theme="dark"] .role-pill[aria-pressed="true"],
+[data-theme="dark"] .auth-page .btn-primary {
+  background: #d9f36a;
+  border-color: #d9f36a;
+  color: #181e00;
+}
+
+[data-theme="dark"] .auth-page .btn-primary:hover:not(:disabled) { background: #cde955; }
+[data-theme="dark"] .field-input:focus { border-color: #d9f36a; }
+[data-theme="dark"] .role-chip--neutral { color: var(--color-text); }
