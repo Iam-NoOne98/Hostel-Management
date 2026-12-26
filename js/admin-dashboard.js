@@ -9,7 +9,7 @@
   var HP = window.HP;
   var u = HP.utils;
 
-  var session = u.requireSession(['ADMIN']);
+  HP.api.initPage(['ADMIN']).then(function (session) {
   if (!session) return;
 
   var mainEl = document.getElementById('main-content');
@@ -470,4 +470,5 @@
   });
 
   renderOverview();
+  });
 })(window);

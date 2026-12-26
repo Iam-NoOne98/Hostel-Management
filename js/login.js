@@ -115,15 +115,15 @@
       title: 'Password Reset Notice',
       bodyHtml:
         '<div class="inline-alert inline-alert--warning" style="margin-bottom:12px;">' +
-          '<div><strong>Schema Note:</strong> <code>hostel_management_schema_v3.sql</code> does not include a password-reset token table, so self-service reset is disabled in this MVP prototype.</div>' +
+          '<div><strong>Schema Note:</strong> <code>hostel_management_schema_v4.sql</code> does not include a password-reset token table, so self-service reset is disabled.</div>' +
         '</div>' +
-        '<p class="form-hint" style="font-size:0.88rem;color:var(--on-surface-muted);">Please contact the Hostel Administrator (<code>admin@campus.edu</code>) to reset your account password, or use any quick-fill demo account on the login screen.</p>',
+        '<p class="form-hint" style="font-size:0.88rem;color:var(--on-surface-muted);">Please contact the Hostel Administrator (<code>admin@hostel.example.com</code>) to reset your account password.</p>',
       footerHtml: '<button type="button" class="btn btn--primary" data-modal-close>Understood</button>'
     });
   });
 
   // Multi-role selector modal
-  function openRoleModal(userProfile, eligibleRoles) {
+  function openRoleModal(userProfile, eligibleRoles, pendingToken) {
     var ignored = userProfile.ignored_mess_roles || 0;
     var description = 'Welcome, ' + userProfile.display_name + '. Select which active hostel role you want to open.' +
       (ignored > 0 ? ' (' + ignored + ' out-of-scope MESS role assignment was excluded.)' : '');
@@ -138,16 +138,23 @@
       '</button>';
     }).join('');
 
+    function chooseRole(urId) {
+      var chosen = eligibleRoles.filter(function (r) { return r.user_role_id === urId; })[0];
+      if (!chosen) return;
+      HP.api.activateSession(userProfile, chosen, pendingToken).then(function () {
+        window.location.href = 'pages/' + HP.api.dashboardForRole(chosen.role_name);
+      }).catch(function (err) {
+        closeRoleModal();
+        showError(err.message || 'Could not activate selected role.');
+      });
+    }
+
     if (roleModalDesc && roleModalOptions && roleModalBackdrop) {
       roleModalDesc.textContent = description;
       roleModalOptions.innerHTML = optionsHtml;
       roleModalOptions.querySelectorAll('[data-select-ur]').forEach(function (btn) {
         btn.addEventListener('click', function () {
-          var urId = parseInt(btn.getAttribute('data-select-ur'), 10);
-          var chosen = eligibleRoles.filter(function (r) { return r.user_role_id === urId; })[0];
-          if (!chosen) return;
-          HP.api.activateSession(userProfile, chosen);
-          window.location.href = 'pages/' + HP.api.dashboardForRole(chosen.role_name);
+          chooseRole(parseInt(btn.getAttribute('data-select-ur'), 10));
         });
       });
       roleModalBackdrop.hidden = false;
@@ -163,11 +170,7 @@
       onOpen: function (backdrop) {
         backdrop.querySelectorAll('[data-select-ur]').forEach(function (btn) {
           btn.addEventListener('click', function () {
-            var urId = parseInt(btn.getAttribute('data-select-ur'), 10);
-            var chosen = eligibleRoles.filter(function (r) { return r.user_role_id === urId; })[0];
-            if (!chosen) return;
-            HP.api.activateSession(userProfile, chosen);
-            window.location.href = 'pages/' + HP.api.dashboardForRole(chosen.role_name);
+            chooseRole(parseInt(btn.getAttribute('data-select-ur'), 10));
           });
         });
       }
@@ -217,28 +220,27 @@
     submitBtn.disabled = true;
     if (submitLabel) submitLabel.textContent = 'Signing in...';
 
-    window.setTimeout(function () {
-      HP.api.login(email, password).then(function (result) {
-        try {
-          if (rememberBox && rememberBox.checked) window.localStorage.setItem(REMEMBER_KEY, email);
-          else window.localStorage.removeItem(REMEMBER_KEY);
-        } catch (err) {}
+    HP.api.login(email, password).then(function (result) {
+      try {
+        if (rememberBox && rememberBox.checked) window.localStorage.setItem(REMEMBER_KEY, email);
+        else window.localStorage.removeItem(REMEMBER_KEY);
+      } catch (err) {}
 
-        if (result.eligible_roles.length === 1) {
-          var singleRole = result.eligible_roles[0];
-          HP.api.activateSession(result.user, singleRole);
+      if (result.eligible_roles.length === 1) {
+        var singleRole = result.eligible_roles[0];
+        return HP.api.activateSession(result.user, singleRole, result.pending_token).then(function () {
           showStatus('Signed in as ' + HP.utils.roleLabel(singleRole.role_name) + '. Redirecting...');
           window.setTimeout(function () {
             window.location.href = 'pages/' + HP.api.dashboardForRole(singleRole.role_name);
-          }, 260);
-        } else {
-          openRoleModal(result.user, result.eligible_roles);
-        }
-      }).catch(function (err) {
-        submitBtn.disabled = false;
-        if (submitLabel) submitLabel.textContent = 'Sign in';
-        showError(err.message || 'Sign in failed.');
-      });
-    }, 240);
+          }, 200);
+        });
+      } else {
+        openRoleModal(result.user, result.eligible_roles, result.pending_token);
+      }
+    }).catch(function (err) {
+      submitBtn.disabled = false;
+      if (submitLabel) submitLabel.textContent = 'Sign in';
+      showError(err.message || 'Sign in failed.');
+    });
   });
 })(window);

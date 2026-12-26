@@ -9,7 +9,7 @@
   var HP = window.HP;
   var u = HP.utils;
 
-  var session = u.requireSession(['CARETAKER']);
+  HP.api.initPage(['CARETAKER']).then(function (session) {
   if (!session) return;
 
   var hostelId = session.active_role.scope_id;
@@ -196,4 +196,5 @@
   });
 
   renderOverview();
+  });
 })(window);

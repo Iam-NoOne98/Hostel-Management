@@ -9,7 +9,7 @@
   var HP = window.HP;
   var u = HP.utils;
 
-  var session = u.requireSession(['MAINTENANCE']);
+  HP.api.initPage(['MAINTENANCE']).then(function (session) {
   if (!session) return;
 
   var mainEl = document.getElementById('main-content');
@@ -174,4 +174,5 @@
 
   refreshNav();
   renderOverview();
+  });
 })(window);

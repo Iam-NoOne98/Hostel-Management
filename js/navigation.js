@@ -155,6 +155,9 @@
           '</div>' +
           '<div class="topbar-right">' +
             '<span class="scope-pill ' + u.roleChipTone(role) + '">' + HP.icon(role === 'ADMIN' ? 'shield' : 'building', '', 14) + u.esc(scopeLabel) + '</span>' +
+            '<button type="button" class="icon-btn" data-theme-toggle aria-label="Change light or dark theme" title="Change theme">' +
+              HP.icon('moon', 'theme-icon-light', 18) + HP.icon('sun', 'theme-icon-dark', 18) +
+            '</button>' +
             '<button type="button" class="icon-btn" id="notif-btn" aria-label="Recent notices">' +
               HP.icon('bell', '', 18) +
               '<span class="notif-dot" aria-hidden="true"></span>' +
@@ -172,7 +175,7 @@
                 (hasMultiRole
                   ? '<button type="button" class="profile-menu-item" role="menuitem" id="menu-switch-role">' + HP.icon('switchRole', '', 16) + '<span>Switch Active Role</span></button>'
                   : '') +
-                '<button type="button" class="profile-menu-item" role="menuitem" id="menu-reset-demo">' + HP.icon('refresh', '', 16) + '<span>Reset Demo Data</span></button>' +
+                '<button type="button" class="profile-menu-item" role="menuitem" id="menu-reset-demo">' + HP.icon('refresh', '', 16) + '<span>Refresh from Database</span></button>' +
                 '<button type="button" class="profile-menu-item profile-menu-item--danger" role="menuitem" id="menu-logout-btn">' + HP.icon('logout', '', 16) + '<span>Logout</span></button>' +
               '</div>' +
             '</div>' +
@@ -284,7 +287,7 @@
     function openRoleSwitcher() {
       var listHtml = session.available_roles.map(function (r) {
         var isCurr = r.user_role_id === session.active_role.user_role_id;
-        return '<button type="button" class="entity-item" style="width:100%;border:1px solid var(--outline-variant);text-align:left;background:' + (isCurr ? 'var(--sky-accent-soft)' : 'var(--surface)') + ';" data-switch-role-id="' + r.user_role_id + '">' +
+        return '<button type="button" class="entity-item" style="width:100%;border:1px solid var(--outline-variant);text-align:left;background:' + (isCurr ? 'var(--selected-bg)' : 'var(--surface)') + ';" data-switch-role-id="' + r.user_role_id + '">' +
           '<div class="entity-item-info">' +
             '<strong>' + u.esc(u.roleLabel(r.role_name)) + '</strong>' +
             '<span>' + u.esc(r.scope_type === 'GLOBAL' ? 'Global Scope (All Hostels)' : (r.hostel_name || ('Hostel #' + r.scope_id))) + '</span>' +
@@ -303,8 +306,11 @@
               var id = parseInt(btn.getAttribute('data-switch-role-id'), 10);
               var target = session.available_roles.filter(function (r) { return r.user_role_id === id; })[0];
               if (!target) return;
-              HP.api.activateSession(session, target);
-              window.location.href = HP.api.dashboardForRole(target.role_name);
+              HP.api.activateSession(session, target).then(function () {
+                window.location.href = HP.api.dashboardForRole(target.role_name);
+              }).catch(function (err) {
+                u.toast(err.message || 'Could not switch role.', 'error');
+              });
             });
           });
         }
@@ -316,13 +322,15 @@
     if (sw1) sw1.addEventListener('click', openRoleSwitcher);
     if (sw2) sw2.addEventListener('click', openRoleSwitcher);
 
-    // Reset Demo Data
+    // Refresh from MySQL database
     var resetBtn = document.getElementById('menu-reset-demo');
     if (resetBtn) {
       resetBtn.addEventListener('click', function () {
         HP.api.resetDemoData().then(function () {
-          u.toast('Demo state reset to initial v3 seed data.', 'success');
-          window.setTimeout(function () { window.location.reload(); }, 400);
+          u.toast('Refreshed live data from hostel_management2.', 'success');
+          window.setTimeout(function () { window.location.reload(); }, 300);
+        }).catch(function (err) {
+          u.toast(err.message || 'Failed to refresh database.', 'error');
         });
       });
     }

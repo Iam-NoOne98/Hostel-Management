@@ -18,16 +18,16 @@
 --     SET @status_change_remarks = <optional remarks or NULL>;
 --   Always clear them after the query/transaction on pooled connections.
 
-CREATE DATABASE IF NOT EXISTS hostel_management
+CREATE DATABASE IF NOT EXISTS hostel_management2
   CHARACTER SET utf8mb4
-  COLLATE utf8mb4_0900_ai_ci;
+  COLLATE utf8mb4_unicode_ci;
 
-USE hostel_management;
+USE hostel_management2;
 
 -- =========================================================
 -- MODULE 1: USER & MULTI-ROLE MANAGEMENT
 -- =========================================================
-CREATE TABLE `ROLE` (
+CREATE TABLE `role` (
   role_id INT AUTO_INCREMENT,
   role_name VARCHAR(30) NOT NULL,
   PRIMARY KEY (role_id),
@@ -35,7 +35,7 @@ CREATE TABLE `ROLE` (
 ) ENGINE=InnoDB;
 
 -- DESIGN CHANGE: Removed USER.role_id. All roles are managed solely in USER_ROLE.
-CREATE TABLE `USER` (
+CREATE TABLE `user` (
   user_id INT AUTO_INCREMENT,
   email VARCHAR(100) NOT NULL,
   password_hash VARCHAR(255) NOT NULL,
@@ -50,7 +50,7 @@ CREATE TABLE `USER` (
 -- Note: MySQL disallows NOW()/CURDATE() in generated columns, so expiry deactivation
 -- (setting is_active = FALSE when expires_at <= NOW()) must be performed by the backend
 -- or a scheduled MySQL EVENT before re-granting an expired role.
-CREATE TABLE USER_ROLE (
+CREATE TABLE user_role (
   user_role_id INT AUTO_INCREMENT,
   user_id INT NOT NULL,
   role_id INT NOT NULL,
@@ -67,11 +67,11 @@ CREATE TABLE USER_ROLE (
   CONSTRAINT uq_user_role_active
     UNIQUE (user_id, role_id, scope_type, scope_id_key, active_slot),
   CONSTRAINT fk_ur_user FOREIGN KEY (user_id)
-    REFERENCES `USER` (user_id),
+    REFERENCES `user` (user_id),
   CONSTRAINT fk_ur_role FOREIGN KEY (role_id)
-    REFERENCES `ROLE` (role_id),
+    REFERENCES `role` (role_id),
   CONSTRAINT fk_ur_assigned_by FOREIGN KEY (assigned_by_user_id)
-    REFERENCES `USER` (user_id),
+    REFERENCES `user` (user_id),
   CONSTRAINT chk_ur_scope_consistency CHECK (
     (scope_type = 'GLOBAL' AND scope_id IS NULL) OR
     (scope_type <> 'GLOBAL' AND scope_id IS NOT NULL)
@@ -88,7 +88,7 @@ CREATE TABLE USER_ROLE (
 -- MODULES 3 AND 4: HOSTEL AND STAFF
 -- uq_hostel_warden retained: one warden manages at most ONE hostel.
 -- =========================================================
-CREATE TABLE HOSTEL (
+CREATE TABLE hostel (
   hostel_id INT AUTO_INCREMENT,
   warden_id INT NULL,
   hostel_code VARCHAR(20) NOT NULL,
@@ -102,7 +102,7 @@ CREATE TABLE HOSTEL (
   CONSTRAINT chk_hostel_floors CHECK (total_floors > 0)
 ) ENGINE=InnoDB;
 
-CREATE TABLE STAFF (
+CREATE TABLE staff (
   staff_id INT AUTO_INCREMENT,
   user_id INT NOT NULL,
   hostel_id INT NULL,
@@ -115,19 +115,19 @@ CREATE TABLE STAFF (
   CONSTRAINT uq_staff_user UNIQUE (user_id),
   CONSTRAINT uq_staff_phone UNIQUE (phone),
   CONSTRAINT fk_staff_user FOREIGN KEY (user_id)
-    REFERENCES `USER` (user_id),
+    REFERENCES `user` (user_id),
   CONSTRAINT fk_staff_hostel FOREIGN KEY (hostel_id)
-    REFERENCES HOSTEL (hostel_id)
+    REFERENCES hostel (hostel_id)
 ) ENGINE=InnoDB;
 
-ALTER TABLE HOSTEL
+ALTER TABLE hostel
   ADD CONSTRAINT fk_hostel_warden
-  FOREIGN KEY (warden_id) REFERENCES STAFF (staff_id);
+  FOREIGN KEY (warden_id) REFERENCES staff (staff_id);
 
 -- =========================================================
 -- MODULE 2: STUDENT MANAGEMENT
 -- =========================================================
-CREATE TABLE STUDENT (
+CREATE TABLE student (
   student_id VARCHAR(20) NOT NULL,
   user_id INT NOT NULL,
   student_name VARCHAR(100) NOT NULL,
@@ -140,14 +140,14 @@ CREATE TABLE STUDENT (
   CONSTRAINT uq_student_user UNIQUE (user_id),
   CONSTRAINT uq_student_phone UNIQUE (phone),
   CONSTRAINT fk_student_user FOREIGN KEY (user_id)
-    REFERENCES `USER` (user_id),
+    REFERENCES `user` (user_id),
   CONSTRAINT chk_student_year CHECK (year > 0)
 ) ENGINE=InnoDB;
 
 -- =========================================================
 -- MODULE 3: ROOM MANAGEMENT
 -- =========================================================
-CREATE TABLE ROOM (
+CREATE TABLE room (
   room_id INT AUTO_INCREMENT,
   hostel_id INT NOT NULL,
   room_number VARCHAR(20) NOT NULL,
@@ -158,7 +158,7 @@ CREATE TABLE ROOM (
   CONSTRAINT uq_room_number UNIQUE (hostel_id, room_number),
   CONSTRAINT uq_room_hostel UNIQUE (hostel_id, room_id),
   CONSTRAINT fk_room_hostel FOREIGN KEY (hostel_id)
-    REFERENCES HOSTEL (hostel_id),
+    REFERENCES hostel (hostel_id),
   CONSTRAINT chk_room_floor CHECK (floor_number >= 0),
   CONSTRAINT chk_room_capacity CHECK (capacity > 0)
 ) ENGINE=InnoDB;
@@ -170,7 +170,7 @@ CREATE TABLE ROOM (
 --   - Allows multiple active caretakers per hostel/shift (for relief/backup coverage).
 --   - Keeps caretaker transfer history via started_at/ended_at and uq_caretaker_active_staff
 --     (at most ONE active row per staff member).
-CREATE TABLE CARETAKER (
+CREATE TABLE caretaker (
   caretaker_id INT AUTO_INCREMENT,
   staff_id INT NOT NULL,
   hostel_id INT NOT NULL,
@@ -183,9 +183,9 @@ CREATE TABLE CARETAKER (
   CONSTRAINT uq_caretaker_active_staff
     UNIQUE (staff_id, active_slot),
   CONSTRAINT fk_caretaker_staff FOREIGN KEY (staff_id)
-    REFERENCES STAFF (staff_id),
+    REFERENCES staff (staff_id),
   CONSTRAINT fk_caretaker_hostel FOREIGN KEY (hostel_id)
-    REFERENCES HOSTEL (hostel_id),
+    REFERENCES hostel (hostel_id),
   CONSTRAINT chk_caretaker_dates CHECK (
     ended_at IS NULL OR (is_active = FALSE AND ended_at >= started_at)
   )
@@ -197,7 +197,7 @@ CREATE TABLE CARETAKER (
 --   - uq_caretaker_one_shift_per_day prevents the same caretaker from working DAY and NIGHT
 --     duty on the same shift_date.
 --   - Triggers prevent cross-hostel caretakers/replacements and duty while on LEAVE.
-CREATE TABLE CARETAKER_SHIFT_SCHEDULE (
+CREATE TABLE caretaker_shift_schedule (
   schedule_id INT AUTO_INCREMENT,
   hostel_id INT NOT NULL,
   shift ENUM('DAY','NIGHT') NOT NULL,
@@ -218,13 +218,13 @@ CREATE TABLE CARETAKER_SHIFT_SCHEDULE (
   CONSTRAINT uq_caretaker_one_shift_per_day
     UNIQUE (scheduled_caretaker_id, shift_date, active_slot),
   CONSTRAINT fk_shift_hostel FOREIGN KEY (hostel_id)
-    REFERENCES HOSTEL (hostel_id),
+    REFERENCES hostel (hostel_id),
   CONSTRAINT fk_shift_caretaker FOREIGN KEY (scheduled_caretaker_id)
-    REFERENCES CARETAKER (caretaker_id),
+    REFERENCES caretaker (caretaker_id),
   CONSTRAINT fk_shift_replaces FOREIGN KEY (replacement_for_caretaker_id)
-    REFERENCES CARETAKER (caretaker_id),
+    REFERENCES caretaker (caretaker_id),
   CONSTRAINT fk_shift_created_by FOREIGN KEY (created_by_user_id)
-    REFERENCES `USER` (user_id),
+    REFERENCES `user` (user_id),
   CONSTRAINT chk_shift_replacement_diff CHECK (
     replacement_for_caretaker_id IS NULL OR
     replacement_for_caretaker_id <> scheduled_caretaker_id
@@ -240,7 +240,7 @@ CREATE TABLE CARETAKER_SHIFT_SCHEDULE (
 -- =========================================================
 -- FIX 2: Added planned_vacating_date. vacating_date is strictly the ACTUAL leaving date
 -- (cannot be in the future; enforced in trigger because CURDATE() is forbidden in CHECK).
-CREATE TABLE ROOM_ALLOCATION (
+CREATE TABLE room_allocation (
   allocation_id INT AUTO_INCREMENT,
   student_id VARCHAR(20) NOT NULL,
   room_id INT NOT NULL,
@@ -252,9 +252,9 @@ CREATE TABLE ROOM_ALLOCATION (
   CONSTRAINT uq_allocation_active_student
     UNIQUE (student_id, active_slot),
   CONSTRAINT fk_allocation_student FOREIGN KEY (student_id)
-    REFERENCES STUDENT (student_id),
+    REFERENCES student (student_id),
   CONSTRAINT fk_allocation_room FOREIGN KEY (room_id)
-    REFERENCES ROOM (room_id),
+    REFERENCES room (room_id),
   CONSTRAINT chk_allocation_planned_dates CHECK (
     planned_vacating_date IS NULL OR planned_vacating_date >= allocation_date
   ),
@@ -266,7 +266,7 @@ CREATE TABLE ROOM_ALLOCATION (
 -- =========================================================
 -- MODULE 6: COMPLAINT MANAGEMENT & STAFF SPECIALIZATIONS
 -- =========================================================
-CREATE TABLE COMPLAINT_CATEGORY (
+CREATE TABLE complaint_category (
   category_id INT AUTO_INCREMENT,
   category_name VARCHAR(50) NOT NULL,
   description VARCHAR(255) NULL,
@@ -275,14 +275,14 @@ CREATE TABLE COMPLAINT_CATEGORY (
 ) ENGINE=InnoDB;
 
 -- DESIGN CHANGE: status_name changed from ENUM to VARCHAR(30)
-CREATE TABLE COMPLAINT_STATUS (
+CREATE TABLE complaint_status (
   status_id INT AUTO_INCREMENT,
   status_name VARCHAR(30) NOT NULL,
   PRIMARY KEY (status_id),
   CONSTRAINT uq_status_name UNIQUE (status_name)
 ) ENGINE=InnoDB;
 
-CREATE TABLE STAFF_SPECIALIZATION (
+CREATE TABLE staff_specialization (
   staff_id INT NOT NULL,
   category_id INT NOT NULL,
   is_primary BOOLEAN NOT NULL DEFAULT FALSE,
@@ -293,12 +293,12 @@ CREATE TABLE STAFF_SPECIALIZATION (
   CONSTRAINT uq_staff_primary_specialization
     UNIQUE (staff_id, primary_slot),
   CONSTRAINT fk_spec_staff FOREIGN KEY (staff_id)
-    REFERENCES STAFF (staff_id),
+    REFERENCES staff (staff_id),
   CONSTRAINT fk_spec_category FOREIGN KEY (category_id)
-    REFERENCES COMPLAINT_CATEGORY (category_id)
+    REFERENCES complaint_category (category_id)
 ) ENGINE=InnoDB;
 
-CREATE TABLE COMPLAINT (
+CREATE TABLE complaint (
   complaint_id INT AUTO_INCREMENT,
   student_id VARCHAR(20) NOT NULL,
   hostel_id INT NOT NULL,
@@ -315,21 +315,21 @@ CREATE TABLE COMPLAINT (
   resolved_at DATETIME NULL,
   PRIMARY KEY (complaint_id),
   CONSTRAINT fk_complaint_student FOREIGN KEY (student_id)
-    REFERENCES STUDENT (student_id),
+    REFERENCES student (student_id),
   CONSTRAINT fk_complaint_hostel FOREIGN KEY (hostel_id)
-    REFERENCES HOSTEL (hostel_id),
+    REFERENCES hostel (hostel_id),
   CONSTRAINT fk_complaint_room FOREIGN KEY (hostel_id, room_id)
-    REFERENCES ROOM (hostel_id, room_id),
+    REFERENCES room (hostel_id, room_id),
   CONSTRAINT fk_complaint_category FOREIGN KEY (category_id)
-    REFERENCES COMPLAINT_CATEGORY (category_id),
+    REFERENCES complaint_category (category_id),
   CONSTRAINT fk_complaint_status FOREIGN KEY (status_id)
-    REFERENCES COMPLAINT_STATUS (status_id),
+    REFERENCES complaint_status (status_id),
   CONSTRAINT chk_complaint_resolved_at CHECK (
     resolved_at IS NULL OR resolved_at >= created_at
   )
 ) ENGINE=InnoDB;
 
-CREATE TABLE COMPLAINT_ASSIGNMENT (
+CREATE TABLE complaint_assignment (
   assignment_id INT AUTO_INCREMENT,
   complaint_id INT NOT NULL,
   staff_id INT NOT NULL,
@@ -341,17 +341,17 @@ CREATE TABLE COMPLAINT_ASSIGNMENT (
   CONSTRAINT uq_assignment_active_complaint
     UNIQUE (complaint_id, active_slot),
   CONSTRAINT fk_assignment_complaint FOREIGN KEY (complaint_id)
-    REFERENCES COMPLAINT (complaint_id),
+    REFERENCES complaint (complaint_id),
   CONSTRAINT fk_assignment_staff FOREIGN KEY (staff_id)
-    REFERENCES STAFF (staff_id),
+    REFERENCES staff (staff_id),
   CONSTRAINT fk_assignment_assigned_by FOREIGN KEY (assigned_by_user_id)
-    REFERENCES `USER` (user_id),
+    REFERENCES `user` (user_id),
   CONSTRAINT chk_assignment_dates CHECK (
     unassigned_at IS NULL OR unassigned_at >= assigned_at
   )
 ) ENGINE=InnoDB;
 
-CREATE TABLE COMPLAINT_HISTORY (
+CREATE TABLE complaint_history (
   history_id INT AUTO_INCREMENT,
   complaint_id INT NOT NULL,
   old_status_id INT NULL,
@@ -361,16 +361,16 @@ CREATE TABLE COMPLAINT_HISTORY (
   changed_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
   PRIMARY KEY (history_id),
   CONSTRAINT fk_history_complaint FOREIGN KEY (complaint_id)
-    REFERENCES COMPLAINT (complaint_id),
+    REFERENCES complaint (complaint_id),
   CONSTRAINT fk_history_old_status FOREIGN KEY (old_status_id)
-    REFERENCES COMPLAINT_STATUS (status_id),
+    REFERENCES complaint_status (status_id),
   CONSTRAINT fk_history_new_status FOREIGN KEY (new_status_id)
-    REFERENCES COMPLAINT_STATUS (status_id),
+    REFERENCES complaint_status (status_id),
   CONSTRAINT fk_history_changed_by FOREIGN KEY (changed_by_user_id)
-    REFERENCES `USER` (user_id)
+    REFERENCES `user` (user_id)
 ) ENGINE=InnoDB;
 
-CREATE TABLE COMPLAINT_COMMENT (
+CREATE TABLE complaint_comment (
   comment_id INT AUTO_INCREMENT,
   complaint_id INT NOT NULL,
   user_id INT NOT NULL,
@@ -378,12 +378,12 @@ CREATE TABLE COMPLAINT_COMMENT (
   created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
   PRIMARY KEY (comment_id),
   CONSTRAINT fk_comment_complaint FOREIGN KEY (complaint_id)
-    REFERENCES COMPLAINT (complaint_id),
+    REFERENCES complaint (complaint_id),
   CONSTRAINT fk_comment_user FOREIGN KEY (user_id)
-    REFERENCES `USER` (user_id)
+    REFERENCES `user` (user_id)
 ) ENGINE=InnoDB;
 
-CREATE TABLE COMPLAINT_ATTACHMENT (
+CREATE TABLE complaint_attachment (
   attachment_id INT AUTO_INCREMENT,
   complaint_id INT NOT NULL,
   uploaded_by_user_id INT NOT NULL,
@@ -392,15 +392,15 @@ CREATE TABLE COMPLAINT_ATTACHMENT (
   uploaded_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
   PRIMARY KEY (attachment_id),
   CONSTRAINT fk_attachment_complaint FOREIGN KEY (complaint_id)
-    REFERENCES COMPLAINT (complaint_id),
+    REFERENCES complaint (complaint_id),
   CONSTRAINT fk_attachment_uploaded_by FOREIGN KEY (uploaded_by_user_id)
-    REFERENCES `USER` (user_id)
+    REFERENCES `user` (user_id)
 ) ENGINE=InnoDB;
 
 -- =========================================================
 -- MODULE 7: HOSTEL FACILITIES & RULES
 -- =========================================================
-CREATE TABLE FACILITY (
+CREATE TABLE facility (
   facility_id INT AUTO_INCREMENT,
   facility_name VARCHAR(100) NOT NULL,
   description TEXT NULL,
@@ -408,7 +408,7 @@ CREATE TABLE FACILITY (
   CONSTRAINT uq_facility_name UNIQUE (facility_name)
 ) ENGINE=InnoDB;
 
-CREATE TABLE HOSTEL_FACILITY (
+CREATE TABLE hostel_facility (
   hostel_facility_id INT AUTO_INCREMENT,
   hostel_id INT NOT NULL,
   facility_id INT NOT NULL,
@@ -416,12 +416,12 @@ CREATE TABLE HOSTEL_FACILITY (
   PRIMARY KEY (hostel_facility_id),
   CONSTRAINT uq_hostel_facility UNIQUE (hostel_id, facility_id),
   CONSTRAINT fk_hostel_facility_hostel FOREIGN KEY (hostel_id)
-    REFERENCES HOSTEL (hostel_id),
+    REFERENCES hostel (hostel_id),
   CONSTRAINT fk_hostel_facility_facility FOREIGN KEY (facility_id)
-    REFERENCES FACILITY (facility_id)
+    REFERENCES facility (facility_id)
 ) ENGINE=InnoDB;
 
-CREATE TABLE HOSTEL_RULES (
+CREATE TABLE hostel_rules (
   rule_id INT AUTO_INCREMENT,
   hostel_id INT NOT NULL,
   rule_title VARCHAR(150) NOT NULL,
@@ -429,13 +429,13 @@ CREATE TABLE HOSTEL_RULES (
   created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
   PRIMARY KEY (rule_id),
   CONSTRAINT fk_rules_hostel FOREIGN KEY (hostel_id)
-    REFERENCES HOSTEL (hostel_id)
+    REFERENCES hostel (hostel_id)
 ) ENGINE=InnoDB;
 
 -- =========================================================
 -- MODULE 8: GENERAL NOTICES & ANNOUNCEMENTS
 -- =========================================================
-CREATE TABLE HOSTEL_NOTICE (
+CREATE TABLE hostel_notice (
   notice_id INT AUTO_INCREMENT,
   hostel_id INT NULL,
   title VARCHAR(150) NOT NULL,
@@ -448,9 +448,9 @@ CREATE TABLE HOSTEL_NOTICE (
   is_active BOOLEAN NOT NULL DEFAULT TRUE,
   PRIMARY KEY (notice_id),
   CONSTRAINT fk_notice_hostel FOREIGN KEY (hostel_id)
-    REFERENCES HOSTEL (hostel_id),
+    REFERENCES hostel (hostel_id),
   CONSTRAINT fk_notice_publisher FOREIGN KEY (published_by_user_id)
-    REFERENCES `USER` (user_id),
+    REFERENCES `user` (user_id),
   CONSTRAINT chk_notice_expiry CHECK (
     expires_at IS NULL OR expires_at >= published_at
   )
@@ -463,11 +463,11 @@ DELIMITER //
 
 -- ---------- 1. USER_ROLE ----------
 CREATE TRIGGER trg_user_role_bi
-BEFORE INSERT ON USER_ROLE
+BEFORE INSERT ON user_role
 FOR EACH ROW
 BEGIN
   IF NEW.scope_type = 'HOSTEL' THEN
-    IF NOT EXISTS (SELECT 1 FROM HOSTEL WHERE hostel_id = NEW.scope_id) THEN
+    IF NOT EXISTS (SELECT 1 FROM hostel WHERE hostel_id = NEW.scope_id) THEN
       SIGNAL SQLSTATE '45000'
         SET MESSAGE_TEXT = 'USER_ROLE scope_id does not match an existing hostel';
     END IF;
@@ -478,20 +478,20 @@ BEGIN
 END//
 
 CREATE TRIGGER trg_user_role_bu
-BEFORE UPDATE ON USER_ROLE
+BEFORE UPDATE ON user_role
 FOR EACH ROW
 BEGIN
   DECLARE v_role_name VARCHAR(30);
 
   IF NEW.scope_type = 'HOSTEL' THEN
-    IF NOT EXISTS (SELECT 1 FROM HOSTEL WHERE hostel_id = NEW.scope_id) THEN
+    IF NOT EXISTS (SELECT 1 FROM hostel WHERE hostel_id = NEW.scope_id) THEN
       SIGNAL SQLSTATE '45000'
         SET MESSAGE_TEXT = 'USER_ROLE scope_id does not match an existing hostel';
     END IF;
   END IF;
 
   -- Block revoking/changing WARDEN role while assigned as HOSTEL.warden_id
-  SELECT role_name INTO v_role_name FROM `ROLE` WHERE role_id = OLD.role_id;
+  SELECT role_name INTO v_role_name FROM `role` WHERE role_id = OLD.role_id;
   IF v_role_name = 'WARDEN' AND OLD.is_active = TRUE AND (
        NEW.is_active = FALSE OR
        NEW.role_id <> OLD.role_id OR
@@ -500,12 +500,12 @@ BEGIN
      ) THEN
     IF EXISTS (
       SELECT 1
-      FROM HOSTEL h
-      JOIN STAFF s ON s.staff_id = h.warden_id
+      FROM hostel h
+      JOIN staff s ON s.staff_id = h.warden_id
       WHERE s.user_id = OLD.user_id
         AND (OLD.scope_type = 'GLOBAL' OR h.hostel_id = OLD.scope_id)
         AND NOT EXISTS (
-          SELECT 1 FROM USER_ROLE o
+          SELECT 1 FROM user_role o
           WHERE o.user_id = OLD.user_id AND o.role_id = OLD.role_id
             AND o.user_role_id <> OLD.user_role_id AND o.is_active = TRUE
             AND (o.expires_at IS NULL OR o.expires_at > CURRENT_TIMESTAMP)
@@ -526,14 +526,14 @@ BEGIN
      ) THEN
     IF EXISTS (
       SELECT 1
-      FROM COMPLAINT_ASSIGNMENT ca
-      JOIN COMPLAINT c ON c.complaint_id = ca.complaint_id
-      JOIN STAFF s ON s.staff_id = ca.staff_id
+      FROM complaint_assignment ca
+      JOIN complaint c ON c.complaint_id = ca.complaint_id
+      JOIN staff s ON s.staff_id = ca.staff_id
       WHERE s.user_id = OLD.user_id
         AND ca.unassigned_at IS NULL
         AND (OLD.scope_type = 'GLOBAL' OR c.hostel_id = OLD.scope_id)
         AND NOT EXISTS (
-          SELECT 1 FROM USER_ROLE o
+          SELECT 1 FROM user_role o
           WHERE o.user_id = OLD.user_id AND o.role_id = OLD.role_id
             AND o.user_role_id <> OLD.user_role_id AND o.is_active = TRUE
             AND (o.expires_at IS NULL OR o.expires_at > CURRENT_TIMESTAMP)
@@ -552,7 +552,7 @@ END//
 
 -- ---------- 2. HOSTEL (warden check, floor shrink, gender shrink, delete guard) ----------
 CREATE TRIGGER trg_hostel_bi
-BEFORE INSERT ON HOSTEL
+BEFORE INSERT ON hostel
 FOR EACH ROW
 BEGIN
   IF NEW.warden_id IS NOT NULL THEN
@@ -562,7 +562,7 @@ BEGIN
 END//
 
 CREATE TRIGGER trg_hostel_bu
-BEFORE UPDATE ON HOSTEL
+BEFORE UPDATE ON hostel
 FOR EACH ROW
 BEGIN
   DECLARE v_staff_user_id INT;
@@ -572,7 +572,7 @@ BEGIN
   -- Check warden belongs to this hostel and has active WARDEN role
   IF NEW.warden_id IS NOT NULL AND NOT (NEW.warden_id <=> OLD.warden_id) THEN
     SELECT user_id, hostel_id INTO v_staff_user_id, v_staff_hostel_id
-    FROM STAFF
+    FROM staff
     WHERE staff_id = NEW.warden_id;
 
     IF v_staff_user_id IS NULL THEN
@@ -587,8 +587,8 @@ BEGIN
 
     IF NOT EXISTS (
       SELECT 1
-      FROM USER_ROLE ur
-      JOIN `ROLE` r ON r.role_id = ur.role_id
+      FROM user_role ur
+      JOIN `role` r ON r.role_id = ur.role_id
       WHERE ur.user_id = v_staff_user_id
         AND r.role_name = 'WARDEN'
         AND ur.is_active = TRUE
@@ -606,7 +606,7 @@ BEGIN
   -- Block lowering total_floors below an existing room's floor_number
   IF NEW.total_floors < OLD.total_floors THEN
     SELECT MAX(floor_number) INTO v_max_floor
-    FROM ROOM
+    FROM room
     WHERE hostel_id = NEW.hostel_id;
     IF v_max_floor IS NOT NULL AND v_max_floor > NEW.total_floors THEN
       SIGNAL SQLSTATE '45000'
@@ -618,18 +618,18 @@ BEGIN
   IF NEW.hostel_type <> OLD.hostel_type THEN
     IF (NEW.hostel_type = 'Boys' AND EXISTS (
           SELECT 1
-          FROM ROOM_ALLOCATION ra
-          JOIN ROOM r ON r.room_id = ra.room_id
-          JOIN STUDENT st ON st.student_id = ra.student_id
+          FROM room_allocation ra
+          JOIN room r ON r.room_id = ra.room_id
+          JOIN student st ON st.student_id = ra.student_id
           WHERE r.hostel_id = NEW.hostel_id
             AND ra.vacating_date IS NULL
             AND st.gender <> 'Male'
         ))
        OR (NEW.hostel_type = 'Girls' AND EXISTS (
           SELECT 1
-          FROM ROOM_ALLOCATION ra
-          JOIN ROOM r ON r.room_id = ra.room_id
-          JOIN STUDENT st ON st.student_id = ra.student_id
+          FROM room_allocation ra
+          JOIN room r ON r.room_id = ra.room_id
+          JOIN student st ON st.student_id = ra.student_id
           WHERE r.hostel_id = NEW.hostel_id
             AND ra.vacating_date IS NULL
             AND st.gender <> 'Female'
@@ -641,11 +641,11 @@ BEGIN
 END//
 
 CREATE TRIGGER trg_hostel_bd
-BEFORE DELETE ON HOSTEL
+BEFORE DELETE ON hostel
 FOR EACH ROW
 BEGIN
   IF EXISTS (
-    SELECT 1 FROM USER_ROLE
+    SELECT 1 FROM user_role
     WHERE scope_type = 'HOSTEL' AND scope_id = OLD.hostel_id
   ) THEN
     SIGNAL SQLSTATE '45000'
@@ -655,12 +655,12 @@ END//
 
 -- ---------- 3. STAFF (parent guard for hostel_id changes) ----------
 CREATE TRIGGER trg_staff_bu
-BEFORE UPDATE ON STAFF
+BEFORE UPDATE ON staff
 FOR EACH ROW
 BEGIN
   IF NOT (NEW.hostel_id <=> OLD.hostel_id) THEN
     IF EXISTS (
-      SELECT 1 FROM HOSTEL
+      SELECT 1 FROM hostel
       WHERE warden_id = NEW.staff_id
         AND (NEW.hostel_id IS NULL OR hostel_id <> NEW.hostel_id)
     ) THEN
@@ -669,7 +669,7 @@ BEGIN
     END IF;
 
     IF EXISTS (
-      SELECT 1 FROM CARETAKER
+      SELECT 1 FROM caretaker
       WHERE staff_id = NEW.staff_id
         AND is_active = TRUE
         AND (NEW.hostel_id IS NULL OR hostel_id <> NEW.hostel_id)
@@ -682,15 +682,15 @@ END//
 
 -- ---------- 4. STUDENT (parent guard for gender changes) ----------
 CREATE TRIGGER trg_student_bu
-BEFORE UPDATE ON STUDENT
+BEFORE UPDATE ON student
 FOR EACH ROW
 BEGIN
   IF NEW.gender <> OLD.gender THEN
     IF EXISTS (
       SELECT 1
-      FROM ROOM_ALLOCATION ra
-      JOIN ROOM r ON r.room_id = ra.room_id
-      JOIN HOSTEL h ON h.hostel_id = r.hostel_id
+      FROM room_allocation ra
+      JOIN room r ON r.room_id = ra.room_id
+      JOIN hostel h ON h.hostel_id = r.hostel_id
       WHERE ra.student_id = NEW.student_id
         AND ra.vacating_date IS NULL
         AND (
@@ -706,13 +706,13 @@ END//
 
 -- ---------- 5. ROOM (floor <= total_floors, capacity >= occupancy, hostel move guard) ----------
 CREATE TRIGGER trg_room_bi
-BEFORE INSERT ON ROOM
+BEFORE INSERT ON room
 FOR EACH ROW
 BEGIN
   DECLARE v_total_floors INT;
 
   SELECT total_floors INTO v_total_floors
-  FROM HOSTEL
+  FROM hostel
   WHERE hostel_id = NEW.hostel_id
   FOR UPDATE;
 
@@ -723,22 +723,22 @@ BEGIN
 END//
 
 CREATE TRIGGER trg_room_bu
-BEFORE UPDATE ON ROOM
+BEFORE UPDATE ON room
 FOR EACH ROW
 BEGIN
   DECLARE v_total_floors INT;
   DECLARE v_occupied INT;
 
   IF NEW.hostel_id <> OLD.hostel_id THEN
-    IF EXISTS (SELECT 1 FROM ROOM_ALLOCATION WHERE room_id = OLD.room_id)
-       OR EXISTS (SELECT 1 FROM COMPLAINT WHERE room_id = OLD.room_id) THEN
+    IF EXISTS (SELECT 1 FROM room_allocation WHERE room_id = OLD.room_id)
+       OR EXISTS (SELECT 1 FROM complaint WHERE room_id = OLD.room_id) THEN
       SIGNAL SQLSTATE '45000'
         SET MESSAGE_TEXT = 'Cannot move a room to another hostel while allocations or complaints reference it';
     END IF;
   END IF;
 
   SELECT total_floors INTO v_total_floors
-  FROM HOSTEL
+  FROM hostel
   WHERE hostel_id = NEW.hostel_id
   FOR UPDATE;
 
@@ -749,7 +749,7 @@ BEGIN
 
   IF NEW.capacity < OLD.capacity THEN
     SELECT COUNT(*) INTO v_occupied
-    FROM ROOM_ALLOCATION
+    FROM room_allocation
     WHERE room_id = NEW.room_id
       AND vacating_date IS NULL;
 
@@ -762,13 +762,13 @@ END//
 
 -- ---------- 6. CARETAKER (STAFF.hostel_id consistency + transfer history) ----------
 CREATE TRIGGER trg_caretaker_bi
-BEFORE INSERT ON CARETAKER
+BEFORE INSERT ON caretaker
 FOR EACH ROW
 BEGIN
   DECLARE v_staff_hostel_id INT;
 
   SELECT hostel_id INTO v_staff_hostel_id
-  FROM STAFF
+  FROM staff
   WHERE staff_id = NEW.staff_id
   FOR UPDATE;
 
@@ -783,13 +783,13 @@ BEGIN
 END//
 
 CREATE TRIGGER trg_caretaker_bu
-BEFORE UPDATE ON CARETAKER
+BEFORE UPDATE ON caretaker
 FOR EACH ROW
 BEGIN
   DECLARE v_staff_hostel_id INT;
 
   IF NEW.hostel_id <> OLD.hostel_id AND EXISTS (
-    SELECT 1 FROM CARETAKER_SHIFT_SCHEDULE
+    SELECT 1 FROM caretaker_shift_schedule
     WHERE (scheduled_caretaker_id = OLD.caretaker_id OR replacement_for_caretaker_id = OLD.caretaker_id)
       AND hostel_id = OLD.hostel_id
       AND status = 'SCHEDULED'
@@ -799,7 +799,7 @@ BEGIN
   END IF;
 
   SELECT hostel_id INTO v_staff_hostel_id
-  FROM STAFF
+  FROM staff
   WHERE staff_id = NEW.staff_id
   FOR UPDATE;
 
@@ -815,7 +815,7 @@ END//
 
 -- ---------- 7. CARETAKER_SHIFT_SCHEDULE (same hostel, active check, no duty on LEAVE) ----------
 CREATE TRIGGER trg_shift_schedule_bi
-BEFORE INSERT ON CARETAKER_SHIFT_SCHEDULE
+BEFORE INSERT ON caretaker_shift_schedule
 FOR EACH ROW
 BEGIN
   DECLARE v_ct_hostel_id INT;
@@ -824,7 +824,7 @@ BEGIN
 
   -- Lock parent CARETAKER row to serialize concurrent LEAVE vs duty checks (use READ COMMITTED)
   SELECT hostel_id, is_active INTO v_ct_hostel_id, v_ct_active
-  FROM CARETAKER
+  FROM caretaker
   WHERE caretaker_id = NEW.scheduled_caretaker_id
   FOR UPDATE;
 
@@ -840,7 +840,7 @@ BEGIN
 
   IF NEW.replacement_for_caretaker_id IS NOT NULL THEN
     SELECT hostel_id INTO v_rep_hostel_id
-    FROM CARETAKER
+    FROM caretaker
     WHERE caretaker_id = NEW.replacement_for_caretaker_id;
 
     IF v_rep_hostel_id <> NEW.hostel_id THEN
@@ -851,7 +851,7 @@ BEGIN
 
   IF NEW.schedule_type <> 'LEAVE' AND NEW.status IN ('SCHEDULED','COMPLETED') THEN
     IF EXISTS (
-      SELECT 1 FROM CARETAKER_SHIFT_SCHEDULE
+      SELECT 1 FROM caretaker_shift_schedule
       WHERE scheduled_caretaker_id = NEW.scheduled_caretaker_id
         AND shift_date = NEW.shift_date
         AND schedule_type = 'LEAVE'
@@ -864,7 +864,7 @@ BEGIN
 
   IF NEW.schedule_type = 'LEAVE' AND NEW.status IN ('SCHEDULED','COMPLETED') THEN
     IF EXISTS (
-      SELECT 1 FROM CARETAKER_SHIFT_SCHEDULE
+      SELECT 1 FROM caretaker_shift_schedule
       WHERE scheduled_caretaker_id = NEW.scheduled_caretaker_id
         AND shift_date = NEW.shift_date
         AND schedule_type <> 'LEAVE'
@@ -877,7 +877,7 @@ BEGIN
 END//
 
 CREATE TRIGGER trg_shift_schedule_bu
-BEFORE UPDATE ON CARETAKER_SHIFT_SCHEDULE
+BEFORE UPDATE ON caretaker_shift_schedule
 FOR EACH ROW
 BEGIN
   DECLARE v_ct_hostel_id INT;
@@ -885,7 +885,7 @@ BEGIN
   DECLARE v_rep_hostel_id INT;
 
   SELECT hostel_id, is_active INTO v_ct_hostel_id, v_ct_active
-  FROM CARETAKER
+  FROM caretaker
   WHERE caretaker_id = NEW.scheduled_caretaker_id
   FOR UPDATE;
 
@@ -901,7 +901,7 @@ BEGIN
 
   IF NEW.replacement_for_caretaker_id IS NOT NULL THEN
     SELECT hostel_id INTO v_rep_hostel_id
-    FROM CARETAKER
+    FROM caretaker
     WHERE caretaker_id = NEW.replacement_for_caretaker_id;
 
     IF v_rep_hostel_id <> NEW.hostel_id THEN
@@ -912,7 +912,7 @@ BEGIN
 
   IF NEW.schedule_type <> 'LEAVE' AND NEW.status IN ('SCHEDULED','COMPLETED') THEN
     IF EXISTS (
-      SELECT 1 FROM CARETAKER_SHIFT_SCHEDULE
+      SELECT 1 FROM caretaker_shift_schedule
       WHERE scheduled_caretaker_id = NEW.scheduled_caretaker_id
         AND shift_date = NEW.shift_date
         AND schedule_type = 'LEAVE'
@@ -926,7 +926,7 @@ BEGIN
 
   IF NEW.schedule_type = 'LEAVE' AND NEW.status IN ('SCHEDULED','COMPLETED') THEN
     IF EXISTS (
-      SELECT 1 FROM CARETAKER_SHIFT_SCHEDULE
+      SELECT 1 FROM caretaker_shift_schedule
       WHERE scheduled_caretaker_id = NEW.scheduled_caretaker_id
         AND shift_date = NEW.shift_date
         AND schedule_type <> 'LEAVE'
@@ -941,7 +941,7 @@ END//
 
 -- ---------- 8. ROOM_ALLOCATION (future vacating, overlap, gender, capacity) ----------
 CREATE TRIGGER trg_room_allocation_bi
-BEFORE INSERT ON ROOM_ALLOCATION
+BEFORE INSERT ON room_allocation
 FOR EACH ROW
 BEGIN
   DECLARE v_gender ENUM('Male','Female','Other');
@@ -957,14 +957,14 @@ BEGIN
 
   -- Lock parent STUDENT row to serialize overlapping allocation checks (use READ COMMITTED)
   SELECT gender INTO v_gender
-  FROM STUDENT
+  FROM student
   WHERE student_id = NEW.student_id
   FOR UPDATE;
 
   -- Lock parent ROOM row to serialize capacity checks (do NOT use FOR UPDATE on ROOM_ALLOCATION)
   SELECT r.capacity, h.hostel_type INTO v_capacity, v_hostel_type
-  FROM ROOM r
-  JOIN HOSTEL h ON h.hostel_id = r.hostel_id
+  FROM room r
+  JOIN hostel h ON h.hostel_id = r.hostel_id
   WHERE r.room_id = NEW.room_id
   FOR UPDATE;
 
@@ -979,7 +979,7 @@ BEGIN
   -- Allows leaving one room and entering another on the exact same date.
   IF EXISTS (
     SELECT 1
-    FROM ROOM_ALLOCATION
+    FROM room_allocation
     WHERE student_id = NEW.student_id
       AND NEW.allocation_date < COALESCE(vacating_date, '9999-12-31')
       AND allocation_date < COALESCE(NEW.vacating_date, '9999-12-31')
@@ -991,7 +991,7 @@ BEGIN
   -- Capacity check (requires READ COMMITTED transaction isolation in caller)
   IF NEW.vacating_date IS NULL THEN
     SELECT COUNT(*) INTO v_occupied
-    FROM ROOM_ALLOCATION
+    FROM room_allocation
     WHERE room_id = NEW.room_id
       AND vacating_date IS NULL;
 
@@ -1003,7 +1003,7 @@ BEGIN
 END//
 
 CREATE TRIGGER trg_room_allocation_bu
-BEFORE UPDATE ON ROOM_ALLOCATION
+BEFORE UPDATE ON room_allocation
 FOR EACH ROW
 BEGIN
   DECLARE v_gender ENUM('Male','Female','Other');
@@ -1017,13 +1017,13 @@ BEGIN
   END IF;
 
   SELECT gender INTO v_gender
-  FROM STUDENT
+  FROM student
   WHERE student_id = NEW.student_id
   FOR UPDATE;
 
   SELECT r.capacity, h.hostel_type INTO v_capacity, v_hostel_type
-  FROM ROOM r
-  JOIN HOSTEL h ON h.hostel_id = r.hostel_id
+  FROM room r
+  JOIN hostel h ON h.hostel_id = r.hostel_id
   WHERE r.room_id = NEW.room_id
   FOR UPDATE;
 
@@ -1035,7 +1035,7 @@ BEGIN
 
   IF EXISTS (
     SELECT 1
-    FROM ROOM_ALLOCATION
+    FROM room_allocation
     WHERE student_id = NEW.student_id
       AND allocation_id <> OLD.allocation_id
       AND NEW.allocation_date < COALESCE(vacating_date, '9999-12-31')
@@ -1047,7 +1047,7 @@ BEGIN
 
   IF NEW.vacating_date IS NULL THEN
     SELECT COUNT(*) INTO v_occupied
-    FROM ROOM_ALLOCATION
+    FROM room_allocation
     WHERE room_id = NEW.room_id
       AND vacating_date IS NULL
       AND allocation_id <> OLD.allocation_id;
@@ -1061,7 +1061,7 @@ END//
 
 -- ---------- 9. COMPLAINT (allocation check, resolved_at rules, auto history) ----------
 CREATE TRIGGER trg_complaint_bi
-BEFORE INSERT ON COMPLAINT
+BEFORE INSERT ON complaint
 FOR EACH ROW
 BEGIN
   DECLARE v_status_name VARCHAR(30);
@@ -1074,8 +1074,8 @@ BEGIN
   -- Student must have a current active allocation in this hostel
   IF NOT EXISTS (
     SELECT 1
-    FROM ROOM_ALLOCATION ra
-    JOIN ROOM r ON r.room_id = ra.room_id
+    FROM room_allocation ra
+    JOIN room r ON r.room_id = ra.room_id
     WHERE ra.student_id = NEW.student_id
       AND r.hostel_id = NEW.hostel_id
       AND ra.vacating_date IS NULL
@@ -1085,7 +1085,7 @@ BEGIN
   END IF;
 
   SELECT status_name INTO v_status_name
-  FROM COMPLAINT_STATUS
+  FROM complaint_status
   WHERE status_id = NEW.status_id;
 
   IF v_status_name = 'Resolved' THEN
@@ -1102,17 +1102,17 @@ BEGIN
 END//
 
 CREATE TRIGGER trg_complaint_ai
-AFTER INSERT ON COMPLAINT
+AFTER INSERT ON complaint
 FOR EACH ROW
 BEGIN
   SET @in_complaint_status_trigger = 1;
-  INSERT INTO COMPLAINT_HISTORY (complaint_id, old_status_id, new_status_id, changed_by_user_id, remarks)
+  INSERT INTO complaint_history (complaint_id, old_status_id, new_status_id, changed_by_user_id, remarks)
   VALUES (NEW.complaint_id, NULL, NEW.status_id, @current_user_id, @status_change_remarks);
   SET @in_complaint_status_trigger = NULL;
 END//
 
 CREATE TRIGGER trg_complaint_bu
-BEFORE UPDATE ON COMPLAINT
+BEFORE UPDATE ON complaint
 FOR EACH ROW
 BEGIN
   DECLARE v_status_name VARCHAR(30);
@@ -1123,7 +1123,7 @@ BEGIN
   END IF;
 
   SELECT status_name INTO v_status_name
-  FROM COMPLAINT_STATUS
+  FROM complaint_status
   WHERE status_id = NEW.status_id;
 
   IF v_status_name = 'Resolved' THEN
@@ -1141,12 +1141,12 @@ BEGIN
 END//
 
 CREATE TRIGGER trg_complaint_au
-AFTER UPDATE ON COMPLAINT
+AFTER UPDATE ON complaint
 FOR EACH ROW
 BEGIN
   IF NEW.status_id <> OLD.status_id THEN
     SET @in_complaint_status_trigger = 1;
-    INSERT INTO COMPLAINT_HISTORY (complaint_id, old_status_id, new_status_id, changed_by_user_id, remarks)
+    INSERT INTO complaint_history (complaint_id, old_status_id, new_status_id, changed_by_user_id, remarks)
     VALUES (NEW.complaint_id, OLD.status_id, NEW.status_id, @current_user_id, @status_change_remarks);
     SET @in_complaint_status_trigger = NULL;
   END IF;
@@ -1154,7 +1154,7 @@ END//
 
 -- ---------- 10. COMPLAINT_HISTORY (old_status must match complaint's status) ----------
 CREATE TRIGGER trg_complaint_history_bi
-BEFORE INSERT ON COMPLAINT_HISTORY
+BEFORE INSERT ON complaint_history
 FOR EACH ROW
 BEGIN
   DECLARE v_current_status INT;
@@ -1163,7 +1163,7 @@ BEGIN
   -- Automatic inserts from COMPLAINT triggers set @in_complaint_status_trigger = 1.
   IF COALESCE(@in_complaint_status_trigger, 0) <> 1 THEN
     SELECT status_id INTO v_current_status
-    FROM COMPLAINT
+    FROM complaint
     WHERE complaint_id = NEW.complaint_id;
 
     IF NOT (NEW.old_status_id <=> v_current_status) THEN
@@ -1175,19 +1175,19 @@ END//
 
 -- ---------- 11. COMPLAINT_ASSIGNMENT (must assign to active MAINTENANCE staff) ----------
 CREATE TRIGGER trg_complaint_assignment_bi
-BEFORE INSERT ON COMPLAINT_ASSIGNMENT
+BEFORE INSERT ON complaint_assignment
 FOR EACH ROW
 BEGIN
   DECLARE v_staff_user_id INT;
   DECLARE v_hostel_id INT;
 
-  SELECT user_id INTO v_staff_user_id FROM STAFF WHERE staff_id = NEW.staff_id;
-  SELECT hostel_id INTO v_hostel_id FROM COMPLAINT WHERE complaint_id = NEW.complaint_id;
+  SELECT user_id INTO v_staff_user_id FROM staff WHERE staff_id = NEW.staff_id;
+  SELECT hostel_id INTO v_hostel_id FROM complaint WHERE complaint_id = NEW.complaint_id;
 
   IF NOT EXISTS (
     SELECT 1
-    FROM USER_ROLE ur
-    JOIN `ROLE` r ON r.role_id = ur.role_id
+    FROM user_role ur
+    JOIN `role` r ON r.role_id = ur.role_id
     WHERE ur.user_id = v_staff_user_id
       AND r.role_name = 'MAINTENANCE'
       AND ur.is_active = TRUE
@@ -1203,20 +1203,20 @@ BEGIN
 END//
 
 CREATE TRIGGER trg_complaint_assignment_bu
-BEFORE UPDATE ON COMPLAINT_ASSIGNMENT
+BEFORE UPDATE ON complaint_assignment
 FOR EACH ROW
 BEGIN
   DECLARE v_staff_user_id INT;
   DECLARE v_hostel_id INT;
 
   IF NEW.staff_id <> OLD.staff_id OR (NEW.unassigned_at IS NULL AND OLD.unassigned_at IS NOT NULL) THEN
-    SELECT user_id INTO v_staff_user_id FROM STAFF WHERE staff_id = NEW.staff_id;
-    SELECT hostel_id INTO v_hostel_id FROM COMPLAINT WHERE complaint_id = NEW.complaint_id;
+    SELECT user_id INTO v_staff_user_id FROM staff WHERE staff_id = NEW.staff_id;
+    SELECT hostel_id INTO v_hostel_id FROM complaint WHERE complaint_id = NEW.complaint_id;
 
     IF NOT EXISTS (
       SELECT 1
-      FROM USER_ROLE ur
-      JOIN `ROLE` r ON r.role_id = ur.role_id
+      FROM user_role ur
+      JOIN `role` r ON r.role_id = ur.role_id
       WHERE ur.user_id = v_staff_user_id
         AND r.role_name = 'MAINTENANCE'
         AND ur.is_active = TRUE
@@ -1245,39 +1245,39 @@ BEGIN
   START TRANSACTION;
 
   -- 1. Remove wardens who no longer have a valid WARDEN role for their hostel
-  UPDATE HOSTEL h
-  JOIN STAFF s ON s.staff_id = h.warden_id
+  UPDATE hostel h
+  JOIN staff s ON s.staff_id = h.warden_id
   SET h.warden_id = NULL
   WHERE EXISTS (
-      SELECT 1 FROM USER_ROLE ur JOIN `ROLE` r ON r.role_id = ur.role_id
+      SELECT 1 FROM user_role ur JOIN `role` r ON r.role_id = ur.role_id
       WHERE ur.user_id = s.user_id AND r.role_name = 'WARDEN'
         AND ur.is_active = TRUE AND ur.expires_at <= v_now
         AND (ur.scope_type = 'GLOBAL' OR (ur.scope_type = 'HOSTEL' AND ur.scope_id = h.hostel_id)))
     AND NOT EXISTS (
-      SELECT 1 FROM USER_ROLE ur JOIN `ROLE` r ON r.role_id = ur.role_id
+      SELECT 1 FROM user_role ur JOIN `role` r ON r.role_id = ur.role_id
       WHERE ur.user_id = s.user_id AND r.role_name = 'WARDEN'
         AND ur.is_active = TRUE AND (ur.expires_at IS NULL OR ur.expires_at > v_now)
         AND (ur.scope_type = 'GLOBAL' OR (ur.scope_type = 'HOSTEL' AND ur.scope_id = h.hostel_id)));
 
   -- 2. Close assignments of maintenance staff with no valid role for that hostel
-  UPDATE COMPLAINT_ASSIGNMENT ca
-  JOIN STAFF s ON s.staff_id = ca.staff_id
-  JOIN COMPLAINT c ON c.complaint_id = ca.complaint_id
+  UPDATE complaint_assignment ca
+  JOIN staff s ON s.staff_id = ca.staff_id
+  JOIN complaint c ON c.complaint_id = ca.complaint_id
   SET ca.unassigned_at = v_now
   WHERE ca.unassigned_at IS NULL
     AND EXISTS (
-      SELECT 1 FROM USER_ROLE ur JOIN `ROLE` r ON r.role_id = ur.role_id
+      SELECT 1 FROM user_role ur JOIN `role` r ON r.role_id = ur.role_id
       WHERE ur.user_id = s.user_id AND r.role_name = 'MAINTENANCE'
         AND ur.is_active = TRUE AND ur.expires_at <= v_now
         AND (ur.scope_type = 'GLOBAL' OR (ur.scope_type = 'HOSTEL' AND ur.scope_id = c.hostel_id)))
     AND NOT EXISTS (
-      SELECT 1 FROM USER_ROLE ur JOIN `ROLE` r ON r.role_id = ur.role_id
+      SELECT 1 FROM user_role ur JOIN `role` r ON r.role_id = ur.role_id
       WHERE ur.user_id = s.user_id AND r.role_name = 'MAINTENANCE'
         AND ur.is_active = TRUE AND (ur.expires_at IS NULL OR ur.expires_at > v_now)
         AND (ur.scope_type = 'GLOBAL' OR (ur.scope_type = 'HOSTEL' AND ur.scope_id = c.hostel_id)));
 
   -- 3. Deactivate the expired roles
-  UPDATE USER_ROLE SET is_active = FALSE
+  UPDATE user_role SET is_active = FALSE
   WHERE is_active = TRUE AND expires_at <= v_now;
 
   COMMIT;
@@ -1288,7 +1288,7 @@ DELIMITER ;
 -- =========================================================
 -- FIXED LOOKUP VALUES
 -- =========================================================
-INSERT INTO `ROLE` (role_id, role_name) VALUES
+INSERT INTO `role` (role_id, role_name) VALUES
   (1, 'ADMIN'),
   (2, 'STUDENT'),
   (3, 'WARDEN'),
@@ -1298,15 +1298,15 @@ INSERT INTO `ROLE` (role_id, role_name) VALUES
   (7, 'MESS_COMMITTEE'),
   (8, 'MESS_INCHARGE');
 
-INSERT INTO COMPLAINT_STATUS (status_id, status_name) VALUES
+INSERT INTO complaint_status (status_id, status_name) VALUES
   (1, 'New'), (2, 'Assigned'), (3, 'In Progress'),
   (4, 'Resolved'), (5, 'Rejected'), (6, 'Reopened');
 
-INSERT INTO COMPLAINT_CATEGORY (category_id, category_name) VALUES
+INSERT INTO complaint_category (category_id, category_name) VALUES
   (1, 'Plumbing'), (2, 'Electrical'), (3, 'Cleaning'),
   (4, 'Furniture'), (5, 'Internet'), (6, 'Other');
 
-INSERT INTO FACILITY (facility_id, facility_name) VALUES
+INSERT INTO facility (facility_id, facility_name) VALUES
   (1, 'Wi-Fi'), (2, 'Laundry'), (3, 'Gym'),
   (4, 'Library'), (5, 'Common Room'), (6, 'Parking');
 

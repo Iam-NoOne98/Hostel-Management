@@ -8,7 +8,7 @@
   var HP = window.HP;
   var u = HP.utils;
 
-  var session = u.requireSession(['WARDEN']);
+  HP.api.initPage(['WARDEN']).then(function (session) {
   if (!session) return;
 
   var hostelId = session.active_role.scope_id;
@@ -140,7 +140,7 @@
       '</section>';
 
     HP.charts.renderDonut(document.getElementById('warden-priority-donut'), [
-      { label: 'Low', value: lowP, color: '#222222' },
+      { label: 'Low', value: lowP, color: 'var(--chart-line)' },
       { label: 'Medium', value: medP, color: '#C9B1F0' },
       { label: 'High/Urgent', value: highP, color: '#D9F36A' }
     ], String(all.length), 'Total', 158);
@@ -228,4 +228,5 @@
   });
 
   renderOverview();
+  });
 })(window);

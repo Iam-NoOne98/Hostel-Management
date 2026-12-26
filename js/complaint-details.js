@@ -8,7 +8,7 @@
   var HP = window.HP;
   var u = HP.utils;
 
-  var session = u.requireSession();
+  HP.api.initPage().then(function (session) {
   if (!session) return;
 
   var role = session.active_role.role_name;
@@ -217,4 +217,5 @@
   }
 
   renderComplaint();
+  });
 })(window);

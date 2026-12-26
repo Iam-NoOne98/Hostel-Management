@@ -9,7 +9,7 @@
   var HP = window.HP;
   var u = HP.utils;
 
-  var session = u.requireSession(['HOSTEL_SECRETARY']);
+  HP.api.initPage(['HOSTEL_SECRETARY']).then(function (session) {
   if (!session) return;
 
   var hostelId = session.active_role.scope_id;
@@ -68,7 +68,7 @@
       '</section>' +
 
       '<div class="inline-alert inline-alert--info">' +
-        '<div><strong>Architecture Gap Note:</strong> No Stitch mockup was included for <code>HOSTEL_SECRETARY</code>; this view was built directly from the PDF blueprint and <code>hostel_management_schema_v3.sql</code> permissions.</div>' +
+        '<div><strong>Architecture Note:</strong> Connected live to MySQL database <code>hostel_management2</code> (schema v4 permissions).</div>' +
       '</div>' +
 
       '<section class="grid-kpi-4">' +
@@ -144,4 +144,5 @@
   });
 
   renderOverview();
+  });
 })(window);

@@ -482,15 +482,15 @@
     }
   }
 
-  // Quick-fill credentials for login screen (strictly 6 MVP roles + multi-role sample)
+  // Quick-fill credentials for login screen (real accounts in hostel_management2)
   var DEMO_QUICKFILL = {
-    ADMIN: { email: 'admin@campus.edu', pass: 'admin123', label: 'Admin', scope: 'GLOBAL' },
-    STUDENT: { email: 'student@campus.edu', pass: 'student123', label: 'Student', scope: 'HOSTEL' },
-    WARDEN: { email: 'warden@campus.edu', pass: 'warden123', label: 'Warden', scope: 'HOSTEL' },
-    CARETAKER: { email: 'caretaker@campus.edu', pass: 'caretaker123', label: 'Caretaker', scope: 'HOSTEL' },
-    MAINTENANCE: { email: 'maintenance@campus.edu', pass: 'staff123', label: 'Maintenance', scope: 'HOSTEL' },
-    HOSTEL_SECRETARY: { email: 'secretary@campus.edu', pass: 'secretary123', label: 'Secretary', scope: 'HOSTEL' },
-    MULTI: { email: 'multi@campus.edu', pass: 'multi123', label: 'Multi-Role', scope: 'HOSTEL' }
+    ADMIN: { email: 'admin@hostel.example.com', pass: 'Password@123', label: 'Admin', scope: 'GLOBAL' },
+    STUDENT: { email: 'rohan.gupta@student.example.com', pass: 'Password@123', label: 'Student', scope: 'GLOBAL' },
+    WARDEN: { email: 'rajesh.sharma@hostel.example.com', pass: 'Password@123', label: 'Warden', scope: 'HOSTEL' },
+    CARETAKER: { email: 'ramesh.yadav@hostel.example.com', pass: 'Password@123', label: 'Caretaker', scope: 'HOSTEL' },
+    MAINTENANCE: { email: 'imran.khan@hostel.example.com', pass: 'Password@123', label: 'Maintenance', scope: 'GLOBAL' },
+    HOSTEL_SECRETARY: { email: 'aarav.singh@student.example.com', pass: 'Password@123', label: 'Secretary', scope: 'HOSTEL' },
+    MULTI: { email: 'aarav.singh@student.example.com', pass: 'Password@123', label: 'Multi-Role', scope: 'MULTI' }
   };
 
   window.HP = window.HP || {};
